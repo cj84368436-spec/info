@@ -935,7 +935,6 @@ a.contact:hover{background:rgba(226,162,76,.08); border-color:rgba(226,162,76,.4
   .hero-wrap{padding-top:calc(var(--hdr) + 26px)}
   .hero-h1{font-size:clamp(34px,9.6vw,52px); letter-spacing:-.05em}
   .hero-sub{font-size:14.5px; margin-top:22px}
-  .hero-sub .pc{display:none}
   .hero-rail{display:none}
   .hero-frame .tl,.hero-frame .tr{top:78px}
   .hero-frame .rule{top:78px; left:26px; right:26px}
