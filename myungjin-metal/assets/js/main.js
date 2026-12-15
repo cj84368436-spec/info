@@ -64,6 +64,12 @@
     sections.forEach(function (s) { navObserver.observe(s); });
   }
 
+  window.addEventListener('scroll', function () {
+    if ((window.scrollY || 0) < 140) {
+      navLinks.forEach(function (a) { a.classList.remove('is-active'); });
+    }
+  }, { passive: true });
+
   /* ---------- reveal on scroll ---------- */
   var revealEls = Array.prototype.slice.call(document.querySelectorAll('.reveal'));
   if (reduceMotion) {
