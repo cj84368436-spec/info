@@ -66,21 +66,34 @@
 
   /* ---------- reveal on scroll ---------- */
   var revealEls = Array.prototype.slice.call(document.querySelectorAll('.reveal'));
-  if (reduceMotion || !('IntersectionObserver' in window)) {
+  if (reduceMotion) {
     revealEls.forEach(function (el) { el.classList.add('is-in'); });
+    revealEls = [];
   } else {
-    var revealObserver = new IntersectionObserver(function (entries) {
-      entries.forEach(function (entry) {
-        if (entry.isIntersecting) {
-          entry.target.classList.add('is-in');
-          revealObserver.unobserve(entry.target);
+    var revealCheck = function () {
+      var vh = window.innerHeight || document.documentElement.clientHeight;
+      for (var i = revealEls.length - 1; i >= 0; i--) {
+        var el = revealEls[i];
+        var box = el.getBoundingClientRect();
+        if (box.top < vh - 40 && box.bottom > 0) {
+          el.classList.add('is-in');
+          revealEls.splice(i, 1);
         }
-      });
-    }, { rootMargin: '0px 0px -8% 0px', threshold: 0.06 });
-    revealEls.forEach(function (el, i) {
-      el.style.transitionDelay = (Math.min(i % 4, 3) * 55) + 'ms';
-      revealObserver.observe(el);
-    });
+      }
+    };
+    var ticking = false;
+    var onRevealScroll = function () {
+      if (ticking) return;
+      ticking = true;
+      requestAnimationFrame(function () { ticking = false; revealCheck(); });
+    };
+    window.addEventListener('scroll', onRevealScroll, { passive: true });
+    window.addEventListener('resize', onRevealScroll);
+    window.addEventListener('load', revealCheck);
+    window.addEventListener('hashchange', function () { window.setTimeout(revealCheck, 320); });
+    revealCheck();
+    window.setTimeout(revealCheck, 500);
+    revealEls.forEach(function (el, i) { el.style.transitionDelay = (Math.min(i % 4, 3) * 55) + 'ms'; });
   }
 
   /* ---------- lightbox ---------- */

@@ -144,9 +144,9 @@ section{scroll-margin-top:calc(var(--header-h) + 8px)}
 }
 .brand{display:flex; align-items:center; gap:13px; flex:none}
 .brand-mark{
-  width:46px; height:33px; object-fit:cover; object-position:left center;
-  border-radius:50%; background:#fff; padding:0;
-  box-shadow:0 0 0 1px rgba(255,255,255,.14);
+  width:42px; height:42px; object-fit:contain; flex:none;
+  border-radius:50%;
+  box-shadow:0 0 0 1px rgba(255,255,255,.18);
 }
 .brand-text{display:flex; flex-direction:column; line-height:1.15}
 .brand-text strong{color:#fff; font-size:16.5px; font-weight:800; letter-spacing:-.03em}
@@ -246,10 +246,12 @@ section{scroll-margin-top:calc(var(--header-h) + 8px)}
   width:100%; aspect-ratio:3/4; object-fit:cover; border-radius:var(--radius);
   box-shadow:0 30px 60px -30px rgba(0,0,0,.8);
   filter:saturate(.94) contrast(1.02);
+  position:relative; z-index:1;
 }
 .hero-photo::before{
-  content:''; position:absolute; inset:-10px -10px 26px 26px; z-index:-1;
-  border:1px solid rgba(255,255,255,.16); border-radius:var(--radius);
+  content:''; position:absolute; left:-14px; top:-14px; width:56px; height:56px; z-index:2;
+  border-top:1px solid rgba(221,162,78,.85); border-left:1px solid rgba(221,162,78,.85);
+  border-top-left-radius:var(--radius);
 }
 .hero-photo figcaption{
   position:absolute; left:0; bottom:-30px;
@@ -287,16 +289,14 @@ section{scroll-margin-top:calc(var(--header-h) + 8px)}
 .about-copy p + p{margin-top:16px}
 .facts{
   margin-top:38px; border-top:1px solid var(--line);
-  display:grid; grid-template-columns:1fr 1fr;
+  display:grid; grid-template-columns:1fr;
 }
 .facts > div{
-  display:grid; grid-template-columns:92px 1fr; gap:16px;
+  display:grid; grid-template-columns:108px 1fr; gap:18px;
   padding:13px 0; border-bottom:1px solid var(--line-2);
 }
-.facts > div:nth-child(odd){padding-right:20px}
-.facts > div:nth-child(even){padding-left:20px; border-left:1px solid var(--line-2)}
 .facts dt{font-size:12.5px; font-weight:700; color:#8a95a3; letter-spacing:.02em}
-.facts dd{font-size:13.5px; font-weight:600; color:var(--ink); line-height:1.5; word-break:keep-all}
+.facts dd{font-size:13.8px; font-weight:600; color:var(--ink); line-height:1.5; word-break:keep-all}
 
 .about-media figure{margin:0}
 .about-media img{
@@ -309,13 +309,13 @@ section{scroll-margin-top:calc(var(--header-h) + 8px)}
 .about-media figcaption::before{
   content:''; position:absolute; left:0; top:.62em; width:8px; height:1px; background:var(--amber-2);
 }
-.about-quote{
+.about-note{
   margin-top:24px; padding:24px 26px; background:#fff;
   border:1px solid var(--line); border-left:2px solid var(--amber);
   border-radius:var(--radius);
 }
-.about-quote p{font-size:14.5px; line-height:1.8; color:var(--txt); word-break:keep-all}
-.about-quote span{display:block; margin-top:12px; font-size:12.5px; color:#8a95a3}
+.about-note-title{font-size:14.5px; font-weight:800; color:var(--ink); letter-spacing:-.02em; margin-bottom:8px}
+.about-note p:not(.about-note-title){font-size:13.8px; line-height:1.75; color:var(--txt-2); word-break:keep-all}
 
 .strengths{
   margin-top:clamp(48px,6vw,80px);
@@ -609,10 +609,8 @@ a.contact-row:hover{background:#fff; padding-left:10px}
   .about-lead{font-size:18px}
   .about-copy p{font-size:14.8px}
   .facts{grid-template-columns:1fr; margin-top:30px}
-  .facts > div:nth-child(odd){padding-right:0}
-  .facts > div:nth-child(even){padding-left:0; border-left:0}
-  .facts > div{grid-template-columns:84px 1fr; gap:12px}
-  .about-quote{padding:20px}
+  .about-note{padding:20px}
+  .facts > div{grid-template-columns:96px 1fr; gap:12px}
   .strengths{grid-template-columns:1fr}
   .strengths li{padding:24px 22px 26px}
   .process-grid{grid-template-columns:1fr}
