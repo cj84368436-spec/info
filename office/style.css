@@ -110,7 +110,7 @@ b { font-weight: 700; }
   top: 0;
   z-index: 30;
   border-bottom: 1px solid var(--line);
-  background: rgba(8, 11, 22, 0.82);
+  background: rgba(8, 11, 22, 0.92);
   backdrop-filter: blur(16px);
 }
 .topbar-inner {
