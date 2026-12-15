@@ -189,17 +189,20 @@ section{scroll-margin-top:calc(var(--header-h) + 8px)}
 .menu-toggle[aria-expanded="true"] span:nth-child(3){transform:translateY(-5.5px) rotate(-45deg)}
 
 .mobile-menu{
+  position:fixed; top:var(--header-h); left:0; right:0; bottom:0; z-index:79;
   background:#0a131d; border-top:1px solid var(--line-dark);
-  padding:14px 28px 30px;
-  max-height:calc(100vh - var(--header-h)); overflow-y:auto;
+  padding:10px 24px calc(28px + env(safe-area-inset-bottom));
+  overflow-y:auto; display:flex; flex-direction:column;
 }
+.mobile-menu[hidden]{display:none}
 .mobile-menu nav{display:flex; flex-direction:column}
 .mobile-menu nav a{
   color:#e8ecf1; font-size:17px; font-weight:600; padding:16px 2px;
   border-bottom:1px solid var(--line-dark-2);
 }
-.mobile-menu-foot{padding-top:22px}
+.mobile-menu-foot{margin-top:auto; padding-top:26px}
 .mobile-menu-foot p{color:var(--steel); font-size:13.5px; margin-top:12px; text-align:center}
+body.menu-open{overflow:hidden}
 
 /* ---------- hero ---------- */
 .hero{
@@ -592,7 +595,7 @@ a.contact-row:hover{background:#fff; padding-left:10px}
 @media (max-width:760px){
   .wrap{padding:0 20px}
   .header-inner{padding:0 20px}
-  .mobile-menu{padding:10px 20px 26px}
+  .mobile-menu{padding:10px 20px calc(24px + env(safe-area-inset-bottom))}
   .section{padding:60px 0}
   .sec-head{flex-direction:column; align-items:flex-start; gap:14px; padding-bottom:20px; margin-bottom:30px}
   .sec-head h2{font-size:clamp(23px,6.6vw,30px)}

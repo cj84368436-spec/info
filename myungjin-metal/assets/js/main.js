@@ -21,11 +21,8 @@
   function setMenu(open) {
     menuToggle.setAttribute('aria-expanded', String(open));
     menuToggle.setAttribute('aria-label', open ? '메뉴 닫기' : '메뉴 열기');
-    if (open) {
-      mobileMenu.hidden = false;
-    } else {
-      mobileMenu.hidden = true;
-    }
+    mobileMenu.hidden = !open;
+    document.body.classList.toggle('menu-open', open);
   }
   if (menuToggle && mobileMenu) {
     setMenu(false);
