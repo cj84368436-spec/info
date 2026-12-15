@@ -452,6 +452,8 @@
 
     function activate(tab, focus) {
       var key = tab.getAttribute('data-tab') || tab.getAttribute('data-mat');
+      var matched = panels.some(function (p) { return p.getAttribute(panelAttr) === key; });
+      if (!matched) return;
       tabs.forEach(function (t) {
         var on = t === tab;
         t.classList.toggle('is-active', on);
