@@ -249,9 +249,8 @@ section{scroll-margin-top:calc(var(--header-h) + 8px)}
   position:relative; z-index:1;
 }
 .hero-photo::before{
-  content:''; position:absolute; left:-14px; top:-14px; width:56px; height:56px; z-index:2;
-  border-top:1px solid rgba(221,162,78,.85); border-left:1px solid rgba(221,162,78,.85);
-  border-top-left-radius:var(--radius);
+  content:''; position:absolute; left:0; bottom:-1px; width:44px; height:2px; z-index:2;
+  background:var(--amber);
 }
 .hero-photo figcaption{
   position:absolute; left:0; bottom:-30px;
