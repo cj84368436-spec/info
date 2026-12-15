@@ -7,7 +7,7 @@
 <meta name="description" content="(주)명진금속은 경기 광주 장지동 530평 공장에서 레이저 가공, 절단, 절곡, V컷팅을 직접 하는 금속 가공 전문 기업입니다. 45년 경력, 소량 및 대량 주문제작. 견적 문의 031-796-5351.">
 <meta name="keywords" content="명진금속,금속가공,레이저가공,절단,절곡,V컷팅,광주시 금속가공,판재가공,SUS,EGI,알루미늄">
 <meta name="author" content="(주)명진금속">
-<meta name="theme-color" content="#0b1420">
+<meta name="theme-color" content="#05070a">
 <meta name="robots" content="noindex, nofollow">
 <link rel="canonical" href="https://cj84368436-spec.github.io/info/myungjin-metal/">
 <meta property="og:type" content="website">
@@ -25,7 +25,7 @@
 <link rel="preconnect" href="https://cdn.jsdelivr.net" crossorigin>
 <link rel="stylesheet" href="https://cdn.jsdelivr.net/gh/orioncactus/pretendard@v1.3.9/dist/web/variable/pretendardvariable-dynamic-subset.min.css">
 <link rel="stylesheet" href="assets/css/style.css">
-<noscript><style>.reveal{opacity:1 !important;transform:none !important}</style></noscript>
+<noscript><style>.reveal,.rise{opacity:1 !important;transform:none !important}.hl>span{transform:none !important}</style></noscript>
 <script type="application/ld+json">
 {
   "@context": "https://schema.org",
@@ -52,326 +52,508 @@
 </script>
 </head>
 <body>
-<a class="skip-link" href="#main">본문 바로가기</a>
+<a class="skip" href="#main">본문 바로가기</a>
+<div class="progress" id="progress" aria-hidden="true"><i></i></div>
 
-<header class="site-header" id="siteHeader">
-  <div class="header-inner">
+<header class="hdr" id="hdr">
+  <div class="hdr-in">
     <a class="brand" href="#top" aria-label="(주)명진금속 홈">
       <img class="brand-mark" src="assets/img/logo-emblem.png" alt="" width="46" height="33" loading="eager">
-      <span class="brand-text">
+      <span class="brand-txt">
         <strong>(주)명진금속</strong>
         <span>MYUNGJIN METAL</span>
       </span>
     </a>
 
     <nav class="nav" aria-label="주요 메뉴">
-      <a href="#about">업체소개</a>
-      <a href="#process">가공분야</a>
-      <a href="#equipment">보유장비</a>
-      <a href="#portfolio">포트폴리오</a>
-      <a href="#location">오시는길</a>
+      <a href="#about"><i>01</i>업체소개</a>
+      <a href="#process"><i>02</i>가공분야</a>
+      <a href="#portfolio"><i>03</i>설비·현장</a>
+      <a href="#quote"><i>04</i>견적·도면</a>
+      <a href="#location"><i>05</i>오시는길</a>
     </nav>
 
-    <div class="header-actions">
-      <a class="header-tel" href="tel:0317965351"><span class="header-tel-label">TEL</span>031-796-5351</a>
-      <a class="btn btn-amber btn-sm" href="#quote">견적 문의</a>
-      <button class="menu-toggle" type="button" aria-expanded="false" aria-controls="mobileMenu" aria-label="메뉴 열기">
-        <span></span><span></span><span></span>
+    <div class="hdr-act">
+      <a class="hdr-tel" href="tel:0317965351"><span>TEL</span>031-796-5351</a>
+      <a class="btn btn-gold btn-sm" href="#quote">견적 문의</a>
+      <button class="burger" type="button" aria-expanded="false" aria-controls="mmenu" aria-label="메뉴 열기">
+        <span></span><span></span>
       </button>
-    </div>
-  </div>
-
-  <div class="mobile-menu" id="mobileMenu" hidden>
-    <nav aria-label="모바일 메뉴">
-      <a href="#about">업체소개</a>
-      <a href="#process">가공분야</a>
-      <a href="#equipment">보유장비</a>
-      <a href="#portfolio">포트폴리오</a>
-      <a href="#quote">견적·도면 접수</a>
-      <a href="#location">오시는길</a>
-    </nav>
-    <div class="mobile-menu-foot">
-      <a class="btn btn-amber btn-block" href="tel:0317965351">전화 031-796-5351</a>
-      <p>휴대 010-5650-8436 · FAX 031-796-5344</p>
     </div>
   </div>
 </header>
 
+<div class="mmenu" id="mmenu" hidden>
+  <nav aria-label="모바일 메뉴">
+    <a href="#about"><i>01</i>업체소개</a>
+    <a href="#process"><i>02</i>가공분야</a>
+    <a href="#portfolio"><i>03</i>설비·현장</a>
+    <a href="#quote"><i>04</i>견적·도면 접수</a>
+    <a href="#location"><i>05</i>오시는길</a>
+  </nav>
+  <div class="mmenu-foot">
+    <a class="btn btn-gold btn-block" href="tel:0317965351">전화 031-796-5351</a>
+    <p>휴대 010-5650-8436 · FAX 031-796-5344</p>
+  </div>
+</div>
+
 <main id="main">
 
-  <!-- HERO -->
+  <!-- ============ HERO ============ -->
   <section class="hero" id="top">
-    <div class="hero-media" aria-hidden="true">
-      <picture>
-        <source media="(max-width: 720px)" srcset="assets/img/hero-factory-800.jpg">
-        <img src="assets/img/hero-factory.jpg" alt="" width="1280" height="960" loading="eager" fetchpriority="high">
-      </picture>
+    <div class="hero-photo" aria-hidden="true"></div>
+    <canvas class="hero-fx" id="fx" aria-hidden="true"></canvas>
+    <div class="hero-spot" aria-hidden="true"></div>
+    <div class="hero-veil" aria-hidden="true"></div>
+    <div class="hero-grain" aria-hidden="true"></div>
+
+    <div class="hero-frame" aria-hidden="true">
+      <span class="mark tl"></span><span class="mark tr"></span>
+      <span class="mark bl"></span><span class="mark br"></span>
+      <span class="rule top"></span>
     </div>
-    <div class="hero-inner">
+
+    <div class="wrap hero-wrap">
       <div class="hero-copy">
-        <p class="eyebrow"><span class="eyebrow-line"></span>(주)명진금속 · 경기 광주 장지동</p>
-        <h1>45년 경력<br><span>금속 가공 전문 기업</span></h1>
-        <p class="hero-sub">레이저 가공 · 절단 · 절곡 · V컷팅<br>소량 및 대량 주문제작</p>
-        <p class="hero-desc">경기도 광주 장지동 530평 규모 공장에서 직접 가공합니다. 도면을 보내주시면 재질·두께·수량을 확인한 뒤 견적과 일정을 안내드립니다.</p>
-        <div class="hero-cta">
-          <a class="btn btn-amber" href="tel:0317965351">
+        <p class="eyebrow rise" style="--d:.15s"><span class="dot"></span>경기 광주 장지동 · SHEET METAL FABRICATION</p>
+        <h1 class="hero-h1">
+          <span class="hl"><span style="animation-delay:.28s">45년의 손끝,</span></span>
+          <span class="hl"><span style="animation-delay:.40s">판재를 다루는 <em class="grad">정밀함</em></span></span>
+        </h1>
+        <p class="hero-sub rise" style="--d:.62s">레이저 가공 · 절단 · 절곡 · V컷팅을 한 공장에서.<br class="pc"> 530평 규모, 소량부터 대량 주문제작까지 직접 가공합니다.</p>
+        <div class="hero-cta rise" style="--d:.74s">
+          <a class="btn btn-gold" href="tel:0317965351">
             <svg viewBox="0 0 24 24" aria-hidden="true" class="ico"><path d="M5 3h3.5l2 5-2.5 1.5a12 12 0 0 0 5.5 5.5L15 12.5l5 2V18a2 2 0 0 1-2.2 2A16.5 16.5 0 0 1 3 6.2 2 2 0 0 1 5 3Z"/></svg>
             전화 031-796-5351
           </a>
-          <a class="btn btn-outline" href="#quote">견적·도면 접수</a>
+          <a class="btn btn-line" href="#quote">견적·도면 접수</a>
           <a class="link-arrow" href="#location">오시는길</a>
         </div>
       </div>
 
-      <div class="hero-figure">
-        <figure class="hero-photo">
-          <img src="assets/img/intro-work.jpg" alt="공장 안에서 절곡된 긴 판재를 운반하는 작업자" width="600" height="800" loading="eager">
-          <figcaption>광주 장지동 자체 공장 · 판재 절곡 작업</figcaption>
-        </figure>
-      </div>
+      <aside class="hero-rail" aria-hidden="true">
+        <span class="rail-coord">N 37.3858 · E 127.2371</span>
+        <span class="rail-line"></span>
+        <span class="rail-scroll">SCROLL</span>
+      </aside>
     </div>
 
     <div class="hero-stats">
-      <div class="stat"><span class="stat-num">45<em>년</em></span><span class="stat-label">금속 가공 업력</span></div>
-      <div class="stat"><span class="stat-num">530<em>평</em></span><span class="stat-label">자체 공장 규모</span></div>
-      <div class="stat"><span class="stat-num">5<em>종</em></span><span class="stat-label">취급 자재</span></div>
-      <div class="stat"><span class="stat-num">4<em>종</em></span><span class="stat-label">가공 공정 · 레이저·절단·절곡·V컷팅</span></div>
+      <div class="wrap stats-in">
+        <div class="stat">
+          <span class="stat-num"><b data-count="45">45</b><em>년</em></span>
+          <span class="stat-label">금속 가공 업력</span>
+        </div>
+        <div class="stat">
+          <span class="stat-num"><b data-count="530">530</b><em>평</em></span>
+          <span class="stat-label">자체 공장 규모</span>
+        </div>
+        <div class="stat">
+          <span class="stat-num"><b data-count="5">5</b><em>종</em></span>
+          <span class="stat-label">취급 자재</span>
+        </div>
+        <div class="stat">
+          <span class="stat-num"><b data-count="4">4</b><em>공정</em></span>
+          <span class="stat-label">레이저 · 절단 · 절곡 · V컷팅</span>
+        </div>
+      </div>
     </div>
   </section>
 
-  <!-- ABOUT -->
-  <section class="section section-light" id="about">
+  <!-- ============ TICKER ============ -->
+  <div class="ticker" aria-hidden="true">
+    <div class="ticker-track">
+      <span>FIBER LASER</span><i></i><span>CNC V-CUTTING</span><i></i><span>PRESS BRAKE</span><i></i><span>SUS 304</span><i></i><span>EGI</span><i></i><span>ALUMINUM</span><i></i><span>SS400</span><i></i><span>BRASS</span><i></i>
+      <span>FIBER LASER</span><i></i><span>CNC V-CUTTING</span><i></i><span>PRESS BRAKE</span><i></i><span>SUS 304</span><i></i><span>EGI</span><i></i><span>ALUMINUM</span><i></i><span>SS400</span><i></i><span>BRASS</span><i></i>
+    </div>
+  </div>
+
+  <!-- ============ ABOUT ============ -->
+  <section class="sec sec-bone" id="about">
     <div class="wrap">
       <div class="sec-head reveal">
         <div>
           <p class="sec-label"><span>01</span>업체소개</p>
-          <h2>45년 동안 판재를 다뤄온 공장</h2>
+          <h2 class="sec-title">한 공장에서<br>재단하고, 세우고, 다듬습니다</h2>
         </div>
-        <p class="sec-desc">레이저 가공, 절단, 절곡, V컷팅까지 한 공장에서 끝냅니다.</p>
+        <p class="sec-desc">레이저 가공, 절단, 절곡, V컷팅까지 한 곳에서 끝냅니다.<br>여러 업체를 거치지 않아 치수와 납기를 맞추기 쉽습니다.</p>
       </div>
 
-      <div class="about-grid">
-        <div class="about-copy reveal">
-          <p class="about-lead">원판 상태의 자재를 매입해 재단하고, 각을 세우고, 모서리를 다듬습니다. 여러 업체를 거치지 않아 치수와 납기를 맞추기 쉽습니다.</p>
+      <div class="bento">
+        <article class="cell cell-main reveal glow" style="--i:0">
+          <p class="lead">원판 상태의 자재를 매입해 재단하고, 각을 세우고, 모서리를 다듬습니다.</p>
           <p>(주)명진금속은 경기도 광주시 장지동에 530평 규모 공장을 두고 금속 판재 가공을 전문으로 하는 회사입니다. 레이저로 판재를 재단하고, 절곡기로 각을 세우고, V컷팅 설비로 접힘선을 잡습니다. 45년 동안 쌓인 작업 기준으로 두께와 재질에 맞는 조건을 현장에서 잡습니다.</p>
-          <p>인테리어 철물, 건축 판넬, 기계 부품처럼 모양과 치수가 제각각인 일이 많습니다. 한 장짜리 시제품도 반복 발주 물량도 같은 라인에서 가공합니다. 도면이 없어도 손그림이나 사진으로 상태를 알려주시면 어떻게 가공할지 함께 정리해 드립니다.</p>
+          <p>인테리어 철물, 건축 판넬, 기계 부품처럼 모양과 치수가 제각각인 일이 많습니다. 한 장짜리 시제품도 반복 발주 물량도 같은 라인에서 가공합니다.</p>
 
           <dl class="facts">
             <div><dt>상호</dt><dd>(주)명진금속</dd></div>
             <div><dt>대표</dt><dd>김춘식</dd></div>
             <div><dt>사업자등록번호</dt><dd>352-86-03047</dd></div>
             <div><dt>소재지</dt><dd>경기 광주시 담안길 54-4 (장지동)</dd></div>
-            <div><dt>주요 업무</dt><dd>레이저 가공 · 절단 · 절곡 · V컷팅 · 금속 판재 가공</dd></div>
-            <div><dt>취급 자재</dt><dd>SUS(스테인리스) · EGI · 알루미늄 · 철판(SS) · 신주</dd></div>
+            <div><dt>주요 업무</dt><dd>레이저 가공 · 절단 · 절곡 · V컷팅</dd></div>
+            <div><dt>취급 자재</dt><dd>SUS · EGI · 알루미늄 · 철판(SS) · 신주</dd></div>
           </dl>
-        </div>
+        </article>
 
-        <div class="about-media reveal">
-          <figure>
-            <img src="assets/img/hero-factory.jpg" alt="천장 크레인과 판재 작업대가 있는 명진금속 공장 내부" width="900" height="675" loading="lazy">
-            <figcaption>경기 광주 장지동 · 530평 공장</figcaption>
-          </figure>
-          <div class="about-note">
-            <p class="about-note-title">도면이 없어도 됩니다</p>
-            <p>손그림이나 제품 사진으로 상태를 알려주시면 어떻게 가공할지 함께 정리해 드립니다. 재질·두께·수량을 확인한 뒤 견적과 납기를 안내드립니다.</p>
-          </div>
-        </div>
-      </div>
+        <figure class="cell cell-photo reveal" style="--i:1">
+          <img src="assets/img/gl-11-full.jpg" alt="프레스 브레이크 상부 금형과 판재가 맞물리는 모습" width="600" height="450" loading="lazy">
+          <figcaption>프레스 브레이크 상부 금형 · 절곡선을 잡는 부분</figcaption>
+        </figure>
 
-      <ul class="strengths">
-        <li class="reveal">
-          <svg viewBox="0 0 24 24" class="ico" aria-hidden="true"><path d="M4 15h16M4 15l2-6h12l2 6M7 19a1.5 1.5 0 1 0 0-3 1.5 1.5 0 0 0 0 3Zm10 0a1.5 1.5 0 1 0 0-3 1.5 1.5 0 0 0 0 3Z"/></svg>
+        <article class="cell cell-stat reveal" style="--i:2">
+          <span class="cell-tag">FACILITY</span>
+          <p class="big"><b data-count="530">530</b><em>평</em></p>
+          <p class="cell-note">천장 크레인과 판재 적재 공간을 갖춘 자체 공장. 원판 반입부터 완성품 출고까지 한 동 안에서 처리합니다.</p>
+        </article>
+
+        <article class="cell cell-note reveal" style="--i:3">
+          <span class="cell-tag">DRAWING</span>
+          <h3>도면이 없어도 됩니다</h3>
+          <p>손그림이나 제품 사진으로 상태를 알려주시면 어떻게 가공할지 함께 정리해 드립니다. 재질·두께·수량을 확인한 뒤 견적과 납기를 안내드립니다.</p>
+        </article>
+
+        <article class="cell cell-dark reveal glow" style="--i:0">
+          <span class="cell-tag">CONTACT</span>
+          <p class="cell-tel"><a href="tel:0317965351">031-796-5351</a></p>
+          <p class="cell-sub">휴대 010-5650-8436 · FAX 031-796-5344</p>
+          <a class="link-arrow sm" href="#quote">도면 접수하기</a>
+        </article>
+
+        <article class="cell cell-mini reveal" style="--i:1">
+          <span class="num">A</span>
           <h3>45년의 가공 기준</h3>
           <p>두께와 재질에 따라 달라지는 절곡선과 각도를 현장에서 바로 잡습니다.</p>
-        </li>
-        <li class="reveal">
-          <svg viewBox="0 0 24 24" class="ico" aria-hidden="true"><path d="M3 20h18M6 20V9l6-4 6 4v11M10 20v-5h4v5"/></svg>
+        </article>
+        <article class="cell cell-mini reveal" style="--i:2">
+          <span class="num">B</span>
           <h3>한 공장에서 완성</h3>
-          <p>재단·절곡·V컷팅을 한 곳에서 처리합니다. 업체 사이를 오갈 일이 없습니다.</p>
-        </li>
-        <li class="reveal">
-          <svg viewBox="0 0 24 24" class="ico" aria-hidden="true"><path d="M4 7h16M4 12h10M4 17h7"/><path d="m16 15 2 2 3-4"/></svg>
-          <h3>견적·납기 준수</h3>
-          <p>안내한 견적과 납기를 지키는 것을 기본으로 생각합니다.</p>
-        </li>
-        <li class="reveal">
-          <svg viewBox="0 0 24 24" class="ico" aria-hidden="true"><path d="M12 3v18M5 7l7-4 7 4M5 17l7 4 7-4"/></svg>
+          <p>재단·절곡·V컷팅을 한 곳에서. 업체 사이를 오갈 일이 없습니다.</p>
+        </article>
+        <article class="cell cell-mini reveal" style="--i:3">
+          <span class="num">C</span>
           <h3>소량도 대량도</h3>
           <p>시제품 한 장부터 반복 발주 물량까지 같은 기준으로 가공합니다.</p>
-        </li>
-        <li class="reveal">
-          <svg viewBox="0 0 24 24" class="ico" aria-hidden="true"><path d="M4 5h16v11H4zM4 19h16"/><path d="M8 9h8M8 12h5"/></svg>
-          <h3>재질·두께 확인 후 안내</h3>
-          <p>가공 가능 여부와 일정을 먼저 확인해 드리고 진행합니다.</p>
-        </li>
-        <li class="reveal">
-          <svg viewBox="0 0 24 24" class="ico" aria-hidden="true"><path d="M5 4h4l2 5-3 2a12 12 0 0 0 5 5l2-3 5 2v4a2 2 0 0 1-2 2A16 16 0 0 1 3 6a2 2 0 0 1 2-2Z"/></svg>
-          <h3>전화로 바로 응대</h3>
-          <p>031-796-5351 / 010-5650-8436. 궁금한 점은 가공 전에 확인해 드립니다.</p>
-        </li>
-      </ul>
+        </article>
+      </div>
     </div>
   </section>
 
-  <!-- PROCESS -->
-  <section class="section section-dark" id="process">
+  <!-- ============ PROCESS ============ -->
+  <section class="sec sec-dark" id="process">
     <div class="wrap">
       <div class="sec-head reveal">
         <div>
           <p class="sec-label"><span>02</span>가공분야</p>
-          <h2>판재를 재단하고, 세우고, 다듬습니다</h2>
+          <h2 class="sec-title">공정을 눌러<br>확인하세요</h2>
         </div>
-        <p class="sec-desc">재질과 두께, 수량을 알려주시면 맞는 공정으로 진행합니다.</p>
+        <p class="sec-desc">재질과 두께, 수량을 알려주시면 맞는 공정으로 진행합니다.<br>각 공정의 장점과 적용 사례를 정리했습니다.</p>
       </div>
 
-      <div class="process-grid">
-        <article class="process-card reveal">
-          <span class="process-num">01</span>
-          <h3>파이버 레이저 정밀 가공</h3>
-          <p>도면 형상 그대로 판재를 재단합니다. 복잡한 곡선과 구멍도 한 번에 처리해 후가공을 줄입니다.</p>
-        </article>
-        <article class="process-card reveal">
-          <span class="process-num">02</span>
-          <h3>절단 · 절곡</h3>
-          <p>재단한 판재를 프레스 브레이크로 세웁니다. 두께에 맞춰 각도와 반경을 잡고, 긴 판재도 한 번에 작업합니다.</p>
-        </article>
-        <article class="process-card reveal">
-          <span class="process-num">03</span>
-          <h3>V컷팅</h3>
-          <p>판재에 V홈을 내 접힘선을 정확하게 만듭니다. 두꺼운 판재의 모서리 처리가 깔끔합니다.</p>
-        </article>
-        <article class="process-card reveal">
-          <span class="process-num">04</span>
-          <h3>인테리어 · 건축 · 기계 부품</h3>
-          <p>철물, 판넬, 기계 커버와 브라켓처럼 현장마다 다른 부품을 제작합니다. 도면이 없어도 상담 가능합니다.</p>
-        </article>
+      <div class="proc">
+        <div class="proc-tabs" role="tablist" aria-label="가공 공정">
+          <button class="proc-tab is-active" role="tab" id="tab-laser" aria-controls="panel-laser" aria-selected="true" data-tab="laser">
+            <span class="pt-num">01</span>
+            <span class="pt-body">
+              <span class="pt-kr">파이버 레이저</span>
+              <span class="pt-en">FIBER LASER</span>
+            </span>
+            <span class="pt-mark" aria-hidden="true"></span>
+          </button>
+          <button class="proc-tab" role="tab" id="tab-vcut" aria-controls="panel-vcut" aria-selected="false" tabindex="-1" data-tab="vcut">
+            <span class="pt-num">02</span>
+            <span class="pt-body">
+              <span class="pt-kr">CNC V컷팅</span>
+              <span class="pt-en">V-CUTTING</span>
+            </span>
+            <span class="pt-mark" aria-hidden="true"></span>
+          </button>
+          <button class="proc-tab" role="tab" id="tab-bend" aria-controls="panel-bend" aria-selected="false" tabindex="-1" data-tab="bend">
+            <span class="pt-num">03</span>
+            <span class="pt-body">
+              <span class="pt-kr">절단 · 절곡</span>
+              <span class="pt-en">CUT &amp; BEND</span>
+            </span>
+            <span class="pt-mark" aria-hidden="true"></span>
+          </button>
+          <button class="proc-tab" role="tab" id="tab-custom" aria-controls="panel-custom" aria-selected="false" tabindex="-1" data-tab="custom">
+            <span class="pt-num">04</span>
+            <span class="pt-body">
+              <span class="pt-kr">주문제작</span>
+              <span class="pt-en">CUSTOM FABRICATION</span>
+            </span>
+            <span class="pt-mark" aria-hidden="true"></span>
+          </button>
+        </div>
+
+        <div class="proc-panels">
+          <article class="proc-panel is-active glow" id="panel-laser" role="tabpanel" aria-labelledby="tab-laser" data-panel="laser">
+            <figure class="panel-media">
+              <img src="assets/img/gl-04-full.jpg" alt="재단과 성형을 마치고 적재된 금속 판재" width="600" height="800" loading="lazy">
+              <figcaption>재단·성형을 마친 판재</figcaption>
+            </figure>
+            <div class="panel-body">
+              <p class="panel-kicker">01 / FIBER LASER</p>
+              <h3>도면 형상 그대로 재단</h3>
+              <p class="panel-desc">도면 형상 그대로 판재를 재단합니다. 복잡한 곡선과 구멍도 한 번에 처리해 후가공을 줄입니다.</p>
+              <ul class="panel-points">
+                <li>복잡한 형상도 한 번에 재단</li>
+                <li>재단면 후가공 최소화</li>
+                <li>도면 데이터 그대로 재현</li>
+              </ul>
+              <div class="panel-use">
+                <span>적용</span>
+                <ul><li>브라켓</li><li>기계 커버</li><li>판넬</li><li>기계 부품</li></ul>
+              </div>
+            </div>
+          </article>
+
+          <article class="proc-panel glow" id="panel-vcut" role="tabpanel" aria-labelledby="tab-vcut" data-panel="vcut" hidden>
+            <figure class="panel-media">
+              <img src="assets/img/equip-vcut.jpg" alt="CNC V컷팅기 본체와 제어반" width="600" height="450" loading="lazy">
+              <figcaption>CNC V컷팅기 · TAN TAN</figcaption>
+            </figure>
+            <div class="panel-body">
+              <p class="panel-kicker">02 / CNC V-CUTTING</p>
+              <h3>접힘선을 정확하게</h3>
+              <p class="panel-desc">판재에 V홈을 내 접힘선을 정확하게 만듭니다. 두꺼운 판재의 모서리 처리가 깔끔합니다.</p>
+              <ul class="panel-points">
+                <li>두꺼운 판재도 정확한 접힘선</li>
+                <li>모서리 마감이 깔끔</li>
+                <li>절곡 반경을 일정하게 유지</li>
+              </ul>
+              <div class="panel-use">
+                <span>적용</span>
+                <ul><li>건축 판넬</li><li>엣지 마감재</li><li>도장 판넬</li><li>가구 철물</li></ul>
+              </div>
+            </div>
+          </article>
+
+          <article class="proc-panel glow" id="panel-bend" role="tabpanel" aria-labelledby="tab-bend" data-panel="bend" hidden>
+            <figure class="panel-media">
+              <img src="assets/img/gl-06-full.jpg" alt="프레스 브레이크에서 판재를 세우는 작업자" width="600" height="800" loading="lazy">
+              <figcaption>판재 절곡 작업</figcaption>
+            </figure>
+            <div class="panel-body">
+              <p class="panel-kicker">03 / CUT &amp; BEND</p>
+              <h3>두께에 맞춰 각도를 잡습니다</h3>
+              <p class="panel-desc">재단한 판재를 프레스 브레이크로 세웁니다. 두께에 맞춰 각도와 반경을 잡고, 긴 판재도 한 번에 작업합니다.</p>
+              <ul class="panel-points">
+                <li>재질·두께별 조건을 현장에서 설정</li>
+                <li>긴 판재도 한 번에 절곡</li>
+                <li>도면 각도 그대로 확인 후 진행</li>
+              </ul>
+              <div class="panel-use">
+                <span>적용</span>
+                <ul><li>덕트</li><li>지지대</li><li>브라켓</li><li>외장재</li></ul>
+              </div>
+            </div>
+          </article>
+
+          <article class="proc-panel glow" id="panel-custom" role="tabpanel" aria-labelledby="tab-custom" data-panel="custom" hidden>
+            <figure class="panel-media">
+              <img src="assets/img/intro-work.jpg" alt="작업자가 긴 판재를 작업대에서 옮기는 모습" width="600" height="800" loading="lazy">
+              <figcaption>긴 판재 운반 · 작업대</figcaption>
+            </figure>
+            <div class="panel-body">
+              <p class="panel-kicker">04 / CUSTOM</p>
+              <h3>현장마다 다른 부품</h3>
+              <p class="panel-desc">철물, 판넬, 기계 커버와 브라켓처럼 현장마다 다른 부품을 제작합니다. 도면이 없어도 상담 가능합니다.</p>
+              <ul class="panel-points">
+                <li>한 장 시제품부터 대응</li>
+                <li>반복 발주 물량도 같은 기준</li>
+                <li>손그림·사진으로도 상담 가능</li>
+              </ul>
+              <div class="panel-use">
+                <span>적용</span>
+                <ul><li>인테리어 철물</li><li>기계 부품</li><li>건축 판넬</li><li>시제품</li></ul>
+              </div>
+            </div>
+          </article>
+        </div>
       </div>
 
-      <div class="materials reveal">
-        <div class="materials-head">
-          <h3>취급 자재</h3>
-          <p>그 외 재질은 도면과 함께 문의해 주세요.</p>
+      <div class="mat reveal">
+        <div class="mat-head">
+          <p class="sec-label"><span>03</span>취급 자재</p>
+          <p class="mat-help">자재를 선택하면 특징과 주요 가공 용도가 표시됩니다.</p>
         </div>
-        <ul class="chip-list">
-          <li>SUS <span>스테인리스</span></li>
-          <li>EGI</li>
-          <li>알루미늄</li>
-          <li>철판 SS</li>
-          <li>신주</li>
-        </ul>
+        <div class="mat-chips" role="tablist" aria-label="취급 자재">
+          <button class="chip is-active" role="tab" aria-selected="true" aria-controls="mat-sus" id="chip-sus" data-mat="sus">SUS 304<em>스텐</em></button>
+          <button class="chip" role="tab" aria-selected="false" aria-controls="mat-egi" id="chip-egi" tabindex="-1" data-mat="egi">EGI<em>갈바</em></button>
+          <button class="chip" role="tab" aria-selected="false" aria-controls="mat-al" id="chip-al" tabindex="-1" data-mat="al">AL<em>알루미늄</em></button>
+          <button class="chip" role="tab" aria-selected="false" aria-controls="mat-ss" id="chip-ss" tabindex="-1" data-mat="ss">SS400<em>철판</em></button>
+          <button class="chip" role="tab" aria-selected="false" aria-controls="mat-brass" id="chip-brass" tabindex="-1" data-mat="brass">BRASS<em>신주</em></button>
+        </div>
+
+        <div class="mat-panels">
+          <article class="mat-panel is-active glow" id="mat-sus" role="tabpanel" aria-labelledby="chip-sus">
+            <h3>SUS 304 <span>스테인리스</span></h3>
+            <p class="mat-desc">오스테나이트계 스테인리스강. 내식성과 내열성이 좋고 위생적인 표면이라 실내외 모두 쓰입니다.</p>
+            <dl class="mat-spec">
+              <div><dt>특징</dt><dd>녹에 강하고 표면이 깔끔, 용접·절곡 가공성 양호</dd></div>
+              <div><dt>주요 용도</dt><dd>주방·식품 설비, 외장 판넬, 위생 설비, 브라켓</dd></div>
+            </dl>
+            <ul class="mat-tags"><li>레이저</li><li>절곡</li><li>V컷팅</li></ul>
+          </article>
+          <article class="mat-panel glow" id="mat-egi" role="tabpanel" aria-labelledby="chip-egi" hidden>
+            <h3>EGI <span>전기아연도금강판</span></h3>
+            <p class="mat-desc">냉연강판에 아연을 전기 도금한 판재. 도장 밀착성과 가공성이 좋아 판넬류에 많이 씁니다.</p>
+            <dl class="mat-spec">
+              <div><dt>특징</dt><dd>도장이 잘 붙고 절곡 가공성이 좋음, 원가 부담이 적음</dd></div>
+              <div><dt>주요 용도</dt><dd>건축 내외장, 덕트, 가전 판넬, 절곡물</dd></div>
+            </dl>
+            <ul class="mat-tags"><li>레이저</li><li>절단</li><li>절곡</li></ul>
+          </article>
+          <article class="mat-panel glow" id="mat-al" role="tabpanel" aria-labelledby="chip-al" hidden>
+            <h3>AL <span>알루미늄</span></h3>
+            <p class="mat-desc">가볍고 부식에 강하며 열·전기 전도성이 좋습니다. 무게를 줄여야 하는 부품에 적합합니다.</p>
+            <dl class="mat-spec">
+              <div><dt>특징</dt><dd>경량, 부식에 강함, 가공이 빠르고 표면 처리가 다양</dd></div>
+              <div><dt>주요 용도</dt><dd>경량 프레임, 사인, 패널, 기계 커버</dd></div>
+            </dl>
+            <ul class="mat-tags"><li>레이저</li><li>절단</li><li>절곡</li></ul>
+          </article>
+          <article class="mat-panel glow" id="mat-ss" role="tabpanel" aria-labelledby="chip-ss" hidden>
+            <h3>SS400 <span>일반구조용 압연강판</span></h3>
+            <p class="mat-desc">가장 널리 쓰는 범용 철판. 인장 강도와 용접성이 좋아 구조물과 기계 부품에 씁니다.</p>
+            <dl class="mat-spec">
+              <div><dt>특징</dt><dd>용접성·가공성 좋음, 도장 전처리 필요</dd></div>
+              <div><dt>주요 용도</dt><dd>구조물, 브라켓, 지지대, 기계 부품</dd></div>
+            </dl>
+            <ul class="mat-tags"><li>레이저</li><li>절단</li><li>절곡</li></ul>
+          </article>
+          <article class="mat-panel glow" id="mat-brass" role="tabpanel" aria-labelledby="chip-brass" hidden>
+            <h3>BRASS <span>신주 · 황동</span></h3>
+            <p class="mat-desc">구리와 아연의 합금. 전도성과 가공성이 좋고 색이 고와 장식용 철물에도 쓰입니다.</p>
+            <dl class="mat-spec">
+              <div><dt>특징</dt><dd>전기·열 전도성, 절삭·가공성 우수, 장식성</dd></div>
+              <div><dt>주요 용도</dt><dd>장식 철물, 전기 접점 부품, 정밀 부품</dd></div>
+            </dl>
+            <ul class="mat-tags"><li>절단</li><li>절곡</li></ul>
+          </article>
+        </div>
+        <p class="mat-note">※ 그 외 재질은 도면과 함께 문의해 주세요. 재질·두께·수량에 따라 가공 가능 여부가 달라지므로 접수 후 확인해 안내드립니다.</p>
       </div>
     </div>
   </section>
 
-  <!-- EQUIPMENT -->
-  <section class="section section-light" id="equipment">
+  <!-- ============ PORTFOLIO ============ -->
+  <section class="sec sec-bone" id="portfolio">
     <div class="wrap">
       <div class="sec-head reveal">
         <div>
-          <p class="sec-label"><span>03</span>보유장비</p>
-          <h2>직접 보유한 설비로 가공합니다</h2>
+          <p class="sec-label"><span>04</span>설비 · 현장</p>
+          <h2 class="sec-title">직접 보유한 설비와<br>작업 현장</h2>
         </div>
-        <p class="sec-desc">장비별 최대 가공 두께(T)·길이(mm) 등 상세 사양은 도면 접수 후 확인해 안내드립니다.</p>
+        <p class="sec-desc">사진을 누르면 크게 볼 수 있습니다.<br>장비별 최대 가공 두께·길이는 도면을 확인한 뒤 안내드립니다.</p>
       </div>
 
-      <div class="equip-grid">
-        <article class="equip-card reveal" data-lightbox-group>
-          <button class="equip-photo" type="button" data-src="assets/img/equip-vcut.jpg" data-caption="CNC V컷팅기 (TAN TAN) · 판재에 V홈을 가공하는 설비" aria-label="CNC V컷팅기 사진 크게 보기">
+      <div class="filters reveal" role="tablist" aria-label="사진 분류">
+        <button class="filter is-active" role="tab" aria-selected="true" data-filter="all">전체 <span data-count-filter>11</span></button>
+        <button class="filter" role="tab" aria-selected="false" data-filter="equip">보유 설비</button>
+        <button class="filter" role="tab" aria-selected="false" data-filter="case">가공·시공 사례</button>
+      </div>
+
+      <ul class="grid" id="grid">
+        <li class="item big" data-cat="equip">
+          <button type="button" data-src="assets/img/equip-vcut.jpg" data-cap="CNC V컷팅기 · TAN TAN — 판재에 V홈을 가공하는 설비">
             <img src="assets/img/equip-vcut.jpg" alt="CNC V컷팅기 본체와 제어반" width="600" height="450" loading="lazy">
+            <span class="item-cap"><b>CNC V컷팅기</b><i>TAN TAN · V홈 가공</i></span>
           </button>
-          <div class="equip-body">
-            <p class="equip-tag">V컷팅</p>
-            <h3>CNC V컷팅기</h3>
-            <p class="equip-model">TAN TAN</p>
-            <p class="equip-desc">판재에 V홈을 가공합니다. 두꺼운 판재도 정확한 접힘선을 잡습니다.</p>
-          </div>
-        </article>
-
-        <article class="equip-card reveal" data-lightbox-group>
-          <button class="equip-photo" type="button" data-src="assets/img/equip-press.jpg" data-caption="프레스 브레이크 (DAESAN) · 판재 절곡 설비" aria-label="프레스 브레이크 사진 크게 보기">
-            <img src="assets/img/equip-press.jpg" alt="빨간 프레스 브레이크의 상부 금형과 작업대" width="900" height="675" loading="lazy">
+        </li>
+        <li class="item wide" data-cat="equip">
+          <button type="button" data-src="assets/img/gl-16-full.jpg" data-cap="V컷팅 베드 — 긴 판재를 고정하고 V홈을 내는 작업대">
+            <img src="assets/img/gl-16-full.jpg" alt="V컷팅 설비의 긴 작업대" width="600" height="450" loading="lazy">
+            <span class="item-cap"><b>V컷팅 베드</b><i>V홈 가공 작업대</i></span>
           </button>
-          <div class="equip-body">
-            <p class="equip-tag">절곡</p>
-            <h3>프레스 브레이크</h3>
-            <p class="equip-model">DAESAN 외</p>
-            <p class="equip-desc">판재 절곡 전용 설비입니다. 두께와 길이에 맞는 장비로 작업합니다.</p>
-          </div>
-        </article>
-
-        <article class="equip-card reveal" data-lightbox-group>
-          <button class="equip-photo" type="button" data-src="assets/img/equip-bend.jpg" data-caption="판재 절곡 작업 · 긴 판재를 작업대에서 정렬하는 과정" aria-label="판재 절곡 작업 사진 크게 보기">
-            <img src="assets/img/equip-bend.jpg" alt="작업자가 긴 판재를 절곡기에 맞춰 정렬하는 모습" width="675" height="900" loading="lazy">
+        </li>
+        <li class="item" data-cat="equip">
+          <button type="button" data-src="assets/img/equip-press.jpg" data-cap="프레스 브레이크 · DAESAN 외 — 판재 절곡 설비">
+            <img src="assets/img/equip-press.jpg" alt="빨간 프레스 브레이크와 작업대" width="900" height="675" loading="lazy">
+            <span class="item-cap"><b>프레스 브레이크</b><i>DAESAN 외</i></span>
           </button>
-          <div class="equip-body">
-            <p class="equip-tag">절곡 작업</p>
-            <h3>긴 판재 절곡</h3>
-            <p class="equip-model">작업대 · 인원 배치</p>
-            <p class="equip-desc">긴 판재도 작업대와 인원을 맞춰 한 번에 세웁니다.</p>
-          </div>
-        </article>
-
-        <article class="equip-card reveal" data-lightbox-group>
-          <button class="equip-photo" type="button" data-src="assets/img/equip-shop.jpg" data-caption="명진금속 공장 내부 · 천장 크레인과 판재 작업 공간" aria-label="공장 내부 사진 크게 보기">
+        </li>
+        <li class="item" data-cat="case">
+          <button type="button" data-src="assets/img/gl-06-full.jpg" data-cap="판재 절곡 작업 — 프레스 브레이크에서 판재를 세우는 과정">
+            <img src="assets/img/gl-06-full.jpg" alt="절곡기에서 판재를 세우는 작업" width="600" height="800" loading="lazy">
+            <span class="item-cap"><b>판재 절곡</b><i>작업 현장</i></span>
+          </button>
+        </li>
+        <li class="item" data-cat="case">
+          <button type="button" data-src="assets/img/gl-15-full.jpg" data-cap="크레인으로 옮길 준비를 마친 판재 — 자재·완성품 적재">
+            <img src="assets/img/gl-15-full.jpg" alt="크레인 슬링과 적재된 판재" width="600" height="800" loading="lazy">
+            <span class="item-cap"><b>판재 적재</b><i>출고 준비</i></span>
+          </button>
+        </li>
+        <li class="item" data-cat="equip">
+          <button type="button" data-src="assets/img/gl-11-full.jpg" data-cap="절곡 금형 — 프레스 브레이크 상부 금형">
+            <img src="assets/img/gl-11-full.jpg" alt="프레스 브레이크 상부 금형" width="600" height="450" loading="lazy">
+            <span class="item-cap"><b>절곡 금형</b><i>상부 금형</i></span>
+          </button>
+        </li>
+        <li class="item" data-cat="case">
+          <button type="button" data-src="assets/img/gl-04-full.jpg" data-cap="절단·성형을 마치고 적재된 판재">
+            <img src="assets/img/gl-04-full.jpg" alt="적재된 금속 판재" width="600" height="800" loading="lazy">
+            <span class="item-cap"><b>절단·성형 판재</b><i>적재</i></span>
+          </button>
+        </li>
+        <li class="item" data-cat="case">
+          <button type="button" data-src="assets/img/gl-12-full.jpg" data-cap="절단 프로파일 적재 — 재단된 판재 묶음">
+            <img src="assets/img/gl-12-full.jpg" alt="팔레트에 적재된 판재" width="600" height="800" loading="lazy">
+            <span class="item-cap"><b>절단 프로파일</b><i>재단 후 적재</i></span>
+          </button>
+        </li>
+        <li class="item wide" data-cat="case">
+          <button type="button" data-src="assets/img/gl-02-full.jpg" data-cap="가공 라인 — 공장 안 절곡 설비와 적재된 판재">
+            <img src="assets/img/gl-02-full.jpg" alt="공장 안 절곡 설비 라인과 적재된 판재" width="600" height="450" loading="lazy">
+            <span class="item-cap"><b>가공 라인</b><i>공장 내부</i></span>
+          </button>
+        </li>
+        <li class="item" data-cat="equip">
+          <button type="button" data-src="assets/img/equip-shop.jpg" data-cap="명진금속 공장 내부 — 천장 크레인과 판재 작업 공간">
             <img src="assets/img/equip-shop.jpg" alt="천장 크레인과 판재 적재대가 있는 공장 내부" width="900" height="675" loading="lazy">
+            <span class="item-cap"><b>공장 · 크레인</b><i>530평 작업 공간</i></span>
           </button>
-          <div class="equip-body">
-            <p class="equip-tag">공장</p>
-            <h3>천장 크레인 · 작업 공간</h3>
-            <p class="equip-model">530평 규모</p>
-            <p class="equip-desc">원판과 완성품을 크레인으로 옮깁니다. 큰 판재도 안전하게 다룹니다.</p>
-          </div>
-        </article>
-      </div>
+        </li>
+        <li class="item" data-cat="case">
+          <button type="button" data-src="assets/img/intro-work.jpg" data-cap="긴 판재 운반 — 작업대에서 판재를 옮기는 과정">
+            <img src="assets/img/intro-work.jpg" alt="작업자가 긴 판재를 작업대에서 옮기는 모습" width="600" height="800" loading="lazy">
+            <span class="item-cap"><b>판재 운반</b><i>작업대</i></span>
+          </button>
+        </li>
+      </ul>
 
       <p class="footnote reveal">※ 설비 사진과 사양은 실제 보유 장비 기준이며, 장비별 최대 가공 두께·길이는 도면을 확인한 뒤 안내드립니다.</p>
     </div>
   </section>
 
-  <!-- PORTFOLIO -->
-  <section class="section section-dark" id="portfolio">
-    <div class="wrap">
-      <div class="sec-head reveal">
-        <div>
-          <p class="sec-label"><span>04</span>포트폴리오</p>
-          <h2>공장과 작업 현장</h2>
-        </div>
-        <p class="sec-desc">사진을 누르면 크게 볼 수 있습니다. <span class="count">현장 사진 16장</span></p>
-      </div>
-
-      <ul class="gallery" id="gallery">
-        <li class="reveal"><button type="button" data-src="assets/img/gl-01-full.jpg" data-caption="공장 외관"><img src="assets/img/gl-01.jpg" alt="명진금속 공장 외관" width="570" height="760" loading="lazy"></button></li>
-        <li class="reveal"><button type="button" data-src="assets/img/gl-02-full.jpg" data-caption="절곡 설비 라인"><img src="assets/img/gl-02.jpg" alt="공장 안 절곡 설비 라인과 적재된 판재" width="600" height="450" loading="lazy"></button></li>
-        <li class="reveal"><button type="button" data-src="assets/img/gl-03-full.jpg" data-caption="공장 내부 전경"><img src="assets/img/gl-03.jpg" alt="공장 내부 전경" width="600" height="450" loading="lazy"></button></li>
-        <li class="reveal"><button type="button" data-src="assets/img/gl-04-full.jpg" data-caption="공장 야적장"><img src="assets/img/gl-04.jpg" alt="공장 야적장과 적재된 자재" width="570" height="760" loading="lazy"></button></li>
-        <li class="reveal"><button type="button" data-src="assets/img/gl-05-full.jpg" data-caption="자재 적재"><img src="assets/img/gl-05.jpg" alt="받침대에 적재된 판재" width="570" height="760" loading="lazy"></button></li>
-        <li class="reveal"><button type="button" data-src="assets/img/gl-06-full.jpg" data-caption="절곡 작업"><img src="assets/img/gl-06.jpg" alt="절곡기에서 판재를 세우는 작업" width="570" height="760" loading="lazy"></button></li>
-        <li class="reveal"><button type="button" data-src="assets/img/gl-07-full.jpg" data-caption="V컷팅 설비"><img src="assets/img/gl-07.jpg" alt="V컷팅 설비 작업대와 제어반" width="600" height="450" loading="lazy"></button></li>
-        <li class="reveal"><button type="button" data-src="assets/img/gl-08-full.jpg" data-caption="자재 적재"><img src="assets/img/gl-08.jpg" alt="적재된 금속 자재" width="570" height="760" loading="lazy"></button></li>
-        <li class="reveal"><button type="button" data-src="assets/img/gl-09-full.jpg" data-caption="정문"><img src="assets/img/gl-09.jpg" alt="명진금속 정문 간판" width="760" height="628" loading="lazy"></button></li>
-        <li class="reveal"><button type="button" data-src="assets/img/gl-10-full.jpg" data-caption="대형 판재 절곡"><img src="assets/img/gl-10.jpg" alt="긴 판재를 절곡기에 물리는 작업" width="570" height="760" loading="lazy"></button></li>
-        <li class="reveal"><button type="button" data-src="assets/img/gl-11-full.jpg" data-caption="절곡 금형"><img src="assets/img/gl-11.jpg" alt="프레스 브레이크 상부 금형" width="600" height="450" loading="lazy"></button></li>
-        <li class="reveal"><button type="button" data-src="assets/img/gl-12-full.jpg" data-caption="자재 적재"><img src="assets/img/gl-12.jpg" alt="팔레트에 적재된 판재" width="570" height="760" loading="lazy"></button></li>
-        <li class="reveal"><button type="button" data-src="assets/img/gl-13-full.jpg" data-caption="공장 내부"><img src="assets/img/gl-13.jpg" alt="공장 내부와 적재된 자재" width="600" height="450" loading="lazy"></button></li>
-        <li class="reveal"><button type="button" data-src="assets/img/gl-14-full.jpg" data-caption="절곡 작업"><img src="assets/img/gl-14.jpg" alt="절곡기에서 판재를 가공하는 작업자" width="600" height="450" loading="lazy"></button></li>
-        <li class="reveal"><button type="button" data-src="assets/img/gl-15-full.jpg" data-caption="자재 반입"><img src="assets/img/gl-15.jpg" alt="크레인으로 판재를 옮기는 모습" width="570" height="760" loading="lazy"></button></li>
-        <li class="reveal"><button type="button" data-src="assets/img/gl-16-full.jpg" data-caption="V홈 가공"><img src="assets/img/gl-16.jpg" alt="V컷팅 설비에 긴 판재가 고정된 모습" width="600" height="450" loading="lazy"></button></li>
+  <!-- ============ BAND ============ -->
+  <section class="band" aria-label="공장 전경">
+    <div class="band-bg" aria-hidden="true"></div>
+    <div class="band-shade" aria-hidden="true"></div>
+    <div class="wrap band-in">
+      <p class="band-label">SHOP FLOOR · 경기 광주 장지동</p>
+      <p class="band-title">한 동 안에서,<br>재단부터 출고까지.</p>
+      <ul class="band-facts">
+        <li><b>530<em>평</em></b><span>자체 공장</span></li>
+        <li><b>4</b><span>주요 공정</span></li>
+        <li><b>5<em>종</em></b><span>취급 자재</span></li>
       </ul>
     </div>
   </section>
 
-  <!-- QUOTE -->
-  <section class="section section-light" id="quote">
+  <!-- ============ QUOTE ============ -->
+  <section class="sec sec-dark" id="quote">
     <div class="wrap">
       <div class="sec-head reveal">
         <div>
           <p class="sec-label"><span>05</span>견적·도면 접수</p>
-          <h2>도면과 조건만 있으면 견적이 나옵니다</h2>
+          <h2 class="sec-title">도면과 조건만 있으면<br>견적이 나옵니다</h2>
         </div>
-        <p class="sec-desc">전화, 문자, 이메일, 팩스 중 편한 방법으로 보내주세요.</p>
+        <p class="sec-desc">전화, 문자, 이메일, 팩스 중 편한 방법으로 보내주세요.<br>재질·두께를 확인한 뒤 가공 가능 여부와 일정을 안내드립니다.</p>
       </div>
 
-      <div class="quote-grid">
+      <div class="quote">
         <div class="quote-left reveal">
           <ol class="steps">
             <li>
@@ -392,40 +574,40 @@
               <span class="step-num">3</span>
               <div>
                 <h3>접수</h3>
-                <p>전화나 문자로 바로 상담하거나, 이메일로 도면을 첨부해 주세요. 재질·두께 확인 후 가공 가능 여부와 일정을 안내드립니다.</p>
+                <p>전화나 문자로 바로 상담하거나, 이메일로 도면을 첨부해 주세요.</p>
               </div>
             </li>
           </ol>
 
-          <div class="contact-list">
-            <a class="contact-row" href="tel:0317965351">
-              <span class="contact-label">전화</span>
-              <span class="contact-value">031-796-5351</span>
-              <span class="contact-act">걸기</span>
+          <div class="contacts">
+            <a class="contact" href="tel:0317965351">
+              <span class="c-label">전화</span>
+              <span class="c-value">031-796-5351</span>
+              <span class="c-act">걸기</span>
             </a>
-            <a class="contact-row" href="tel:01056508436">
-              <span class="contact-label">휴대</span>
-              <span class="contact-value">010-5650-8436</span>
-              <span class="contact-act">걸기</span>
+            <a class="contact" href="tel:01056508436">
+              <span class="c-label">휴대</span>
+              <span class="c-value">010-5650-8436</span>
+              <span class="c-act">걸기</span>
             </a>
-            <a class="contact-row" href="mailto:cs8436@naver.com">
-              <span class="contact-label">이메일</span>
-              <span class="contact-value">cs8436@naver.com</span>
-              <span class="contact-act">보내기</span>
+            <a class="contact" href="mailto:cs8436@naver.com">
+              <span class="c-label">이메일</span>
+              <span class="c-value">cs8436@naver.com</span>
+              <span class="c-act">보내기</span>
             </a>
-            <div class="contact-row">
-              <span class="contact-label">팩스</span>
-              <span class="contact-value">031-796-5344</span>
-              <span class="contact-act">접수</span>
+            <div class="contact">
+              <span class="c-label">팩스</span>
+              <span class="c-value">031-796-5344</span>
+              <span class="c-act">접수</span>
             </div>
           </div>
         </div>
 
-        <form class="quote-form reveal" id="quoteForm" novalidate>
-          <h3 class="form-title">문의 내용 작성</h3>
-          <p class="form-help">작성한 내용이 메일이나 문자에 그대로 담깁니다. 도면 파일은 메일에 첨부해 주세요.</p>
+        <form class="qform reveal" id="quoteForm" novalidate>
+          <h3 class="qform-title">문의 내용 작성</h3>
+          <p class="qform-help">작성한 내용이 메일이나 문자에 그대로 담깁니다. 도면 파일은 메일에 첨부해 주세요.</p>
 
-          <div class="field-row">
+          <div class="frow">
             <label class="field">
               <span>회사·성함</span>
               <input type="text" name="name" autocomplete="organization" placeholder="예) ○○산업 김○○">
@@ -436,7 +618,7 @@
             </label>
           </div>
 
-          <div class="field-row">
+          <div class="frow">
             <label class="field">
               <span>재질·두께</span>
               <input type="text" name="material" placeholder="예) SUS 304, 1.5T">
@@ -452,39 +634,39 @@
             <textarea name="message" rows="4" placeholder="가공할 부품과 납기 등을 적어주세요."></textarea>
           </label>
 
-          <div class="form-actions">
-            <button type="button" class="btn btn-amber" data-send="mail">메일로 보내기</button>
-            <button type="button" class="btn btn-ghost" data-send="sms">문자로 보내기</button>
-            <button type="button" class="btn btn-ghost" data-send="copy">내용 복사</button>
+          <div class="factions">
+            <button type="button" class="btn btn-gold" data-send="mail">메일로 보내기</button>
+            <button type="button" class="btn btn-line" data-send="sms">문자로 보내기</button>
+            <button type="button" class="btn btn-quiet" data-send="copy">내용 복사</button>
           </div>
-          <p class="form-status" id="formStatus" role="status" aria-live="polite"></p>
+          <p class="fstatus" id="formStatus" role="status" aria-live="polite"></p>
         </form>
       </div>
     </div>
   </section>
 
-  <!-- LOCATION -->
-  <section class="section section-mist" id="location">
+  <!-- ============ LOCATION ============ -->
+  <section class="sec sec-bone" id="location">
     <div class="wrap">
       <div class="sec-head reveal">
         <div>
           <p class="sec-label"><span>06</span>오시는길</p>
-          <h2>경기 광주시 담안길 54-4</h2>
+          <h2 class="sec-title">경기 광주시<br>담안길 54-4</h2>
         </div>
-        <p class="sec-desc">광남고등학교 인근입니다. 방문 전에 전화 주시면 자재와 일정을 미리 확인해 드립니다.</p>
+        <p class="sec-desc">광남고등학교 인근입니다. 방문 전에 전화 주시면<br>자재와 일정을 미리 확인해 드립니다.</p>
       </div>
 
-      <div class="location-grid">
-        <div class="map-wrap reveal">
+      <div class="loc">
+        <div class="map reveal">
           <iframe
             src="https://www.google.com/maps/embed?pb=!1m18!1m12!1m3!1d3170.1699740825634!2d127.23706437643337!3d37.38581237208601!2m3!1f0!2f0!3f0!3m2!1i1024!2i768!4f13.1!3m3!1m2!1s0x357caa4c8cba459d%3A0xd5cdf8c4345ad1a5!2z6rK96riw64-EIOq0keyjvOyLnCDri7TslYjquLggNTQtNA!5e0!3m2!1sko!2skr!4v1742971503238!5m2!1sko!2skr"
             title="(주)명진금속 위치 지도"
-            width="600" height="450" style="border:0"
+            width="800" height="520" style="border:0"
             loading="lazy" allowfullscreen
             referrerpolicy="no-referrer-when-downgrade"></iframe>
         </div>
 
-        <div class="location-info reveal">
+        <div class="loc-info reveal">
           <dl class="loc-list">
             <div><dt>주소</dt><dd>경기 광주시 담안길 54-4 (장지동)</dd></div>
             <div><dt>찾아오시는 길</dt><dd>광남고등학교 인근</dd></div>
@@ -495,32 +677,50 @@
           </dl>
           <div class="loc-actions">
             <a class="btn btn-dark" href="https://naver.me/xWIPgXbF" target="_blank" rel="noopener">네이버지도로 보기</a>
-            <a class="btn btn-ghost" href="https://map.google.com/?q=%EA%B2%BD%EA%B8%B0%20%EA%B4%91%EC%A3%BC%EC%8B%9C%20%EB%8B%B4%EC%95%88%EA%B8%B8%2054-4" target="_blank" rel="noopener">구글지도로 보기</a>
+            <a class="btn btn-quiet" href="https://map.google.com/?q=%EA%B2%BD%EA%B8%B0%20%EA%B4%91%EC%A3%BC%EC%8B%9C%20%EB%8B%B4%EC%95%88%EA%B8%B8%2054-4" target="_blank" rel="noopener">구글지도로 보기</a>
           </div>
         </div>
+      </div>
+
+      <div class="loc-photos">
+        <figure class="reveal">
+          <button type="button" data-src="assets/img/gl-01-full.jpg" data-cap="명진금속 공장 외관">
+            <img src="assets/img/gl-01.jpg" alt="명진금속 공장 외관" width="570" height="760" loading="lazy">
+          </button>
+          <figcaption>공장 외관</figcaption>
+        </figure>
+        <figure class="reveal">
+          <button type="button" data-src="assets/img/gl-09-full.jpg" data-cap="명진금속 정문 간판">
+            <img src="assets/img/gl-09.jpg" alt="명진금속 정문 간판" width="760" height="628" loading="lazy">
+          </button>
+          <figcaption>정문 간판</figcaption>
+        </figure>
       </div>
     </div>
   </section>
 
-  <!-- CTA -->
-  <section class="cta-band">
-    <div class="wrap cta-inner">
+  <!-- ============ CTA ============ -->
+  <section class="cta">
+    <div class="cta-bg" aria-hidden="true"></div>
+    <span class="cta-mark" aria-hidden="true">MYUNGJIN METAL</span>
+    <div class="wrap cta-in">
       <div>
-        <h2>가공할 판재와 도면을 보내주세요</h2>
-        <p>재질·두께·수량을 확인한 뒤 견적과 납기를 안내드립니다.</p>
+        <p class="sec-label"><span>07</span>CONTACT</p>
+        <h2>가공할 판재와<br>도면을 보내주세요</h2>
       </div>
       <div class="cta-actions">
-        <a class="btn btn-amber" href="tel:0317965351">031-796-5351</a>
-        <a class="btn btn-outline-light" href="mailto:cs8436@naver.com">cs8436@naver.com</a>
+        <a class="btn btn-gold lg" href="tel:0317965351">031-796-5351</a>
+        <a class="btn btn-line lg" href="mailto:cs8436@naver.com">cs8436@naver.com</a>
+        <a class="cta-map" href="https://naver.me/xWIPgXbF" target="_blank" rel="noopener">네이버지도에서 보기 →</a>
       </div>
     </div>
   </section>
 
 </main>
 
-<footer class="site-footer">
-  <div class="wrap footer-inner">
-    <div class="footer-brand">
+<footer class="foot">
+  <div class="wrap foot-in">
+    <div class="foot-brand">
       <img class="brand-mark" src="assets/img/logo-emblem.png" alt="" width="46" height="33" loading="lazy">
       <div>
         <strong>(주)명진금속</strong>
@@ -528,19 +728,20 @@
       </div>
     </div>
 
-    <div class="footer-cols">
-      <div class="footer-col">
+    <div class="foot-cols">
+      <div>
         <h3>회사 정보</h3>
-        <p>대표 김춘식 · 사업자등록번호 352-86-03047</p>
+        <p>대표 김춘식</p>
+        <p>사업자등록번호 352-86-03047</p>
         <p>경기 광주시 담안길 54-4 (장지동)</p>
       </div>
-      <div class="footer-col">
+      <div>
         <h3>연락처</h3>
         <p><a href="tel:0317965351">TEL 031-796-5351</a></p>
         <p><a href="tel:01056508436">H/P 010-5650-8436</a></p>
         <p>FAX 031-796-5344</p>
       </div>
-      <div class="footer-col">
+      <div>
         <h3>문의</h3>
         <p><a href="mailto:cs8436@naver.com">cs8436@naver.com</a></p>
         <p><a href="#quote">견적·도면 접수</a></p>
@@ -548,44 +749,42 @@
       </div>
     </div>
   </div>
-  <div class="wrap footer-bottom">
+  <div class="wrap foot-bottom">
     <p>Copyright ⓒ (주)명진금속 All rights reserved.</p>
-    <p class="footer-draft">1차 시안 · 2026.12</p>
+    <p class="foot-draft">2차 시안 · 2026.12</p>
   </div>
 </footer>
 
-<!-- floating contact -->
-<div class="float-dock" aria-label="빠른 연결">
-  <a class="float-btn" href="tel:0317965351" aria-label="전화 걸기">
+<div class="dock" aria-label="빠른 연결">
+  <a href="tel:0317965351" aria-label="전화 걸기">
     <svg viewBox="0 0 24 24" class="ico" aria-hidden="true"><path d="M5 3h3.5l2 5-2.5 1.5a12 12 0 0 0 5.5 5.5L15 12.5l5 2V18a2 2 0 0 1-2.2 2A16.5 16.5 0 0 1 3 6.2 2 2 0 0 1 5 3Z"/></svg>
     <span>전화</span>
   </a>
-  <a class="float-btn" href="https://naver.me/xWIPgXbF" target="_blank" rel="noopener" aria-label="지도 보기">
+  <a href="https://naver.me/xWIPgXbF" target="_blank" rel="noopener" aria-label="지도 보기">
     <svg viewBox="0 0 24 24" class="ico" aria-hidden="true"><path d="M12 21s7-6.2 7-11a7 7 0 1 0-14 0c0 4.8 7 11 7 11Z"/><circle cx="12" cy="10" r="2.6"/></svg>
     <span>지도</span>
   </a>
 </div>
 
-<div class="mobile-bar" aria-label="빠른 연결">
+<div class="mbar" aria-label="빠른 연결">
   <a href="tel:0317965351">전화</a>
   <a href="sms:01056508436">문자</a>
   <a href="#quote">견적</a>
   <a href="https://naver.me/xWIPgXbF" target="_blank" rel="noopener">지도</a>
 </div>
 
-<!-- lightbox -->
-<div class="lightbox" id="lightbox" role="dialog" aria-modal="true" aria-label="사진 크게 보기" hidden>
+<div class="lb" id="lb" role="dialog" aria-modal="true" aria-label="사진 크게 보기" hidden>
   <button class="lb-close" type="button" aria-label="닫기">
     <svg viewBox="0 0 24 24" class="ico" aria-hidden="true"><path d="M6 6l12 12M18 6L6 18"/></svg>
   </button>
-  <button class="lb-nav lb-prev" type="button" aria-label="이전 사진">
+  <button class="lb-nav prev" type="button" aria-label="이전 사진">
     <svg viewBox="0 0 24 24" class="ico" aria-hidden="true"><path d="M15 5l-7 7 7 7"/></svg>
   </button>
-  <figure class="lb-figure">
-    <figcaption id="lbCaption"></figcaption>
+  <figure class="lb-fig">
+    <figcaption id="lbCap"></figcaption>
     <span class="lb-count" id="lbCount"></span>
   </figure>
-  <button class="lb-nav lb-next" type="button" aria-label="다음 사진">
+  <button class="lb-nav next" type="button" aria-label="다음 사진">
     <svg viewBox="0 0 24 24" class="ico" aria-hidden="true"><path d="M9 5l7 7-7 7"/></svg>
   </button>
 </div>
