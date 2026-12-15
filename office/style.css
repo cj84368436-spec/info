@@ -19,6 +19,8 @@
 
 * { box-sizing: border-box; }
 
+[hidden] { display: none !important; }
+
 html, body {
   margin: 0;
   padding: 0;
@@ -49,6 +51,7 @@ b { font-weight: 700; }
   min-height: 100vh;
   min-height: 100dvh;
   display: grid;
+  background: var(--bg);
   place-items: center;
   padding: 24px;
 }

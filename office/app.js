@@ -247,7 +247,7 @@ function renderFeed() {
         <span class="who"><span class="av">${s.emoji}</span>${esc(s.name)}</span>
         ${l.room ? `<span class="room-chip">${esc(l.room)}</span>` : ''}
         <span class="badge-status st-${status}">${STATUS_LABEL[status]}</span>
-        <span class="card-time" title="${esc(fullStamp(l.created_at))}">${relTime(l.created_at)} · ${kstTime(l.created_at)}</span>
+        <span class="card-time" title="${esc(fullStamp(l.created_at))}">${relTime(l.created_at)}</span>
       </div>
       <h3 class="card-title">${esc(l.title)}</h3>
       ${l.summary ? `<p class="card-body">${esc(l.summary)}</p>` : ''}`;
