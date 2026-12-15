@@ -517,8 +517,9 @@ select.field { cursor: pointer; }
   .card-body { font-size: 13px; }
   .composer-inner { padding: 10px 13px 12px; gap: 7px; }
   .composer-row.end .hint { display: none; }
-  #c-submit { width: 100%; padding: 11px; }
   .composer-row:first-child .field { flex: 1 1 calc(50% - 4px); }
+  .composer-inner:not(.is-open) #c-summary { display: none; }
+  #c-submit { width: 100%; padding: 11px; }
   .modal { padding: 0; }
   .modal-card {
     width: 100%;

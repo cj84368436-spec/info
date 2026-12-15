@@ -347,6 +347,12 @@ function initComposer() {
   author.addEventListener('change', sync);
   sync();
 
+  // 모바일: 제목/내용을 건드리면 입력 영역이 펼쳐진다
+  const inner = document.querySelector('.composer-inner');
+  ['#c-title', '#c-summary'].forEach((sel) => {
+    $(sel).addEventListener('focus', () => inner.classList.add('is-open'));
+  });
+
   $('#compose-form').addEventListener('submit', async (ev) => {
     ev.preventDefault();
     const title = $('#c-title').value.trim();
