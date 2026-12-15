@@ -283,13 +283,13 @@
       /* core */
       ctx.shadowColor = 'rgba(255,170,70,' + (0.9 * fade) + ')';
       ctx.shadowBlur = 18;
-      ctx.strokeStyle = 'rgba(255,196,120,' + (0.55 * fade) + ')';
-      ctx.lineWidth = 1.4;
+      ctx.strokeStyle = 'rgba(255,196,120,' + (0.7 * fade) + ')';
+      ctx.lineWidth = 1.6;
       ctx.beginPath(); ctx.moveTo(x0, 0); ctx.lineTo(x1, H); ctx.stroke();
       ctx.shadowBlur = 0;
 
-      ctx.strokeStyle = 'rgba(255,246,230,' + (0.55 * fade) + ')';
-      ctx.lineWidth = 0.8;
+      ctx.strokeStyle = 'rgba(255,248,235,' + (0.68 * fade) + ')';
+      ctx.lineWidth = 0.9;
       ctx.beginPath(); ctx.moveTo(x0, 0); ctx.lineTo(x1, H); ctx.stroke();
 
       /* hot spot travelling along the sheet */
