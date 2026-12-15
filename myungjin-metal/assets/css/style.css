@@ -653,6 +653,7 @@ a.contact-row:hover{background:#fff; padding-left:10px}
     border-right:1px solid rgba(255,255,255,.08);
   }
   .mobile-bar a:last-child{border-right:0; color:var(--amber)}
+  body.menu-open .mobile-bar{display:none}
   .site-footer{padding-bottom:62px}
   .lb-nav{width:44px; height:44px; font-size:22px}
   .lb-close{width:40px; height:40px; top:12px; right:12px}
