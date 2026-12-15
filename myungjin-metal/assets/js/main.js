@@ -104,9 +104,20 @@
 
   /* ---------- lightbox ---------- */
   var lightbox = document.getElementById('lightbox');
-  var lbImage = document.getElementById('lbImage');
+  var lbFigure = lightbox ? lightbox.querySelector('.lb-figure') : null;
   var lbCaption = document.getElementById('lbCaption');
   var lbCount = document.getElementById('lbCount');
+  var lbImage = null;
+
+  function getLbImage() {
+    if (!lbImage) {
+      lbImage = document.createElement('img');
+      lbImage.alt = '';
+      lbImage.decoding = 'async';
+      lbFigure.insertBefore(lbImage, lbCaption);
+    }
+    return lbImage;
+  }
   var triggers = Array.prototype.slice.call(document.querySelectorAll('[data-src]'));
   var current = -1;
   var lastFocused = null;
@@ -126,8 +137,9 @@
     if (!triggers.length) return;
     current = (index + triggers.length) % triggers.length;
     var item = triggers[current];
-    lbImage.src = item.dataset.src;
-    lbImage.alt = item.dataset.caption || '';
+    var img = getLbImage();
+    img.alt = item.dataset.caption || '';
+    img.src = item.dataset.src;
     lbCaption.textContent = item.dataset.caption || '';
     lbCount.textContent = (current + 1) + ' / ' + triggers.length;
     preload(current + 1);
@@ -148,7 +160,7 @@
     document.body.style.overflow = '';
     window.setTimeout(function () {
       lightbox.hidden = true;
-      lbImage.removeAttribute('src');
+      if (lbImage) lbImage.removeAttribute('src');
     }, reduceMotion ? 0 : 200);
     if (lastFocused) lastFocused.focus();
   }
