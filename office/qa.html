@@ -90,9 +90,21 @@
     },
   };
 
+  function hideScrollbar() {
+    try {
+      const d = f.contentDocument;
+      if (!d || !d.head || d.getElementById('qa-scrollbar')) return;
+      const st = d.createElement('style');
+      st.id = 'qa-scrollbar';
+      st.textContent = 'html{scrollbar-width:none}html::-webkit-scrollbar{width:0;height:0}';
+      d.head.appendChild(st);
+    } catch (e) { /* noop */ }
+  }
+
   f.addEventListener('load', () => {
+    hideScrollbar();
     document.title = 'qa ready ' + f.width + 'x' + f.height;
-    setTimeout(() => window.qa.report(), 1200);
+    setTimeout(() => { hideScrollbar(); window.qa.report(); }, 1200);
   });
 </script>
 </body>
