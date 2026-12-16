@@ -65,6 +65,23 @@
       document.getElementById('out').textContent = JSON.stringify(r, null, 1);
       return r;
     },
+    catchErrors() {
+      const w = f.contentWindow;
+      w.__errs = [];
+      w.addEventListener('error', (e) => w.__errs.push('error: ' + (e.message || e.type)));
+      w.addEventListener('unhandledrejection', (e) => w.__errs.push('rejection: ' + (e.reason && e.reason.message || e.reason)));
+      const orig = w.console.error;
+      w.console.error = function () { w.__errs.push('console.error: ' + Array.prototype.join.call(arguments, ' ')); orig.apply(w.console, arguments); };
+      return 'installed on ' + w.location.pathname;
+    },
+    errors() { return f.contentWindow.__errs || null; },
+    resources() {
+      const w = f.contentWindow;
+      return w.performance.getEntriesByType('resource')
+        .filter((e) => e.responseStatus && e.responseStatus >= 400)
+        .map((e) => e.name.split('/').pop() + ' ' + e.responseStatus + ' ' + e.initiatorType)
+        .slice(0, 8);
+    },
     tap(sel) {
       const t = f.contentDocument.querySelector(sel);
       if (!t) return 'missing: ' + sel;
