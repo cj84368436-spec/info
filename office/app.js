@@ -205,7 +205,7 @@ function renderAgents() {
       <div class="agent-task">${esc(a.current_task || '대기 중 — 새 지시를 기다립니다')}</div>
       <div class="agent-foot">
         <span class="badge-status st-${status}">${STATUS_LABEL[status]}</span>
-        ${on ? '<span class="agent-tag">필터 중</span>' : ''}
+        ${on ? '<span class="agent-tag">필터</span>' : ''}
         <span class="agent-time">${a.updated_at ? relTime(a.updated_at) : ''}</span>
       </div>`;
     const toggle = () => toggleAgentFilter(id);
