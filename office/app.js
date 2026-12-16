@@ -7,13 +7,14 @@ const PIN_STORE = 'cj_studio_pin';
 const TZ = 'Asia/Seoul';
 
 const ROOMS = ['앱 개발실', '블로그·체험단', '경품·쌀먹', '대표실'];
-const OWNER = { id: 'changjun', name: '대표(창준)', role: '대표실', emoji: '🧑‍💼', color: '#fbbf24' };
+const OWNER = { id: 'changjun', name: '대표(창준)', role: '대표실', emoji: '🧑‍💼', color: '#64748b' };
 
+/* 파스텔 배지: 피클 민트 · 아스트라 블루 · 클로드 앰버 · 뮤즈 핑크 */
 const AGENT_STYLE = {
-  wangbong: { name: '왕봉이 (피클)', role: '메인 비서 · 총괄', emoji: '🐾', color: '#34d399' },
-  astra: { name: '아스트라', role: '앱 개발 · QA', emoji: '🚀', color: '#60a5fa' },
-  claude: { name: '클로드', role: '기획 · 코드', emoji: '📐', color: '#a78bfa' },
-  muse: { name: '삼봉이 (뮤즈)', role: '크리에이티브', emoji: '🎨', color: '#fb7185' },
+  wangbong: { name: '왕봉이 (피클)', role: '메인 비서 · 총괄', emoji: '🐾', color: '#10b981' },
+  astra: { name: '아스트라', role: '앱 개발 · QA', emoji: '🚀', color: '#3b82f6' },
+  claude: { name: '클로드', role: '기획 · 코드', emoji: '📐', color: '#f59e0b' },
+  muse: { name: '삼봉이 (뮤즈)', role: '크리에이티브', emoji: '🎨', color: '#ec4899' },
 };
 const AGENT_ORDER = ['wangbong', 'astra', 'claude', 'muse'];
 
@@ -196,8 +197,8 @@ function renderAgents() {
     node.setAttribute('title', on ? `${s.name} 필터 해제` : `${s.name} 보고·지시만 보기`);
     node.innerHTML = `
       <div class="agent-top">
-        <div class="agent-avatar">${s.emoji}</div>
-        <div>
+        <div class="agent-avatar" aria-hidden="true">${s.emoji}</div>
+        <div class="agent-id">
           <div class="agent-name">${esc(s.name)}</div>
           <div class="agent-role">${esc(s.role)}</div>
         </div>
@@ -286,7 +287,7 @@ function renderFeed() {
     const f = state.agentFilter ? agentStyle(state.agentFilter).name : '';
     box.appendChild(el('div', 'empty', state.agentFilter
       ? `${esc(f)}의 보고가 아직 없습니다. 다른 AI 카드를 눌러 보거나 다시 눌러 필터를 푸세요.`
-      : '아직 이 방에 올라온 보고가 없습니다. 아래 입력창에서 첫 보고를 남겨 보세요.'));
+      : '아직 이 방에 올라온 보고가 없습니다. 오른쪽 아래 ‘보고 · 지시’ 버튼으로 첫 보고를 남겨 보세요.'));
     return;
   }
 
@@ -297,10 +298,12 @@ function renderFeed() {
     const status = ['working', 'done', 'idle'].includes(l.status) ? l.status : 'done';
     card.innerHTML = `
       <div class="card-head">
-        <span class="who"><span class="av">${s.emoji}</span>${esc(s.name)}</span>
+        <span class="who"><span class="av" aria-hidden="true">${s.emoji}</span><span class="who-name">${esc(s.name)}</span></span>
+        <span class="card-time" title="${esc(fullStamp(l.created_at))}">${relTime(l.created_at)}</span>
+      </div>
+      <div class="card-meta">
         ${l.room ? `<span class="room-chip">${esc(l.room)}</span>` : ''}
         <span class="badge-status st-${status}">${STATUS_LABEL[status]}</span>
-        <span class="card-time" title="${esc(fullStamp(l.created_at))}">${relTime(l.created_at)}</span>
       </div>
       <h3 class="card-title">${esc(l.title)}</h3>
       ${l.summary ? `<p class="card-body">${esc(l.summary)}</p>` : ''}`;
@@ -332,7 +335,7 @@ function renderTasks() {
       <div class="task-main">
         <p class="task-title">${esc(t.title)}</p>
         <div class="task-meta">
-          <span>${esc(a.emoji)} ${esc(a.name)}</span>
+          <span class="who-mini">${esc(a.emoji)} ${esc(a.name)}</span>
           ${t.room ? `<span class="room-chip">${esc(t.room)}</span>` : ''}
           <span>${done ? '완료' : t.status === 'in_progress' ? '진행 중' : '대기'}</span>
           <span>· ${relTime(t.created_at)}</span>
@@ -405,9 +408,10 @@ function initComposer() {
 
   const sync = () => {
     const isOwner = author.value === OWNER.id;
-    $('#c-status').hidden = isOwner;
-    assignee.hidden = !isOwner;
+    $('#wrap-status').hidden = isOwner;
+    $('#wrap-assignee').hidden = !isOwner;
     $('#c-submit').textContent = isOwner ? '지시 등록' : '보고 등록';
+    $('#compose-title').textContent = isOwner ? '지시 작성' : '보고 작성';
     $('#c-title').placeholder = isOwner
       ? '지시 — AI에게 무엇을 시킬지 한 줄로'
       : '제목 — 한 줄로 무엇을 했는지';
@@ -418,11 +422,25 @@ function initComposer() {
   author.addEventListener('change', sync);
   sync();
 
-  // 모바일: 제목/내용을 건드리면 입력 영역이 펼쳐진다
-  const inner = document.querySelector('.composer-inner');
-  ['#c-title', '#c-summary'].forEach((sel) => {
-    $(sel).addEventListener('focus', () => inner.classList.add('is-open'));
-  });
+  /* 작성 시트 열기 / 닫기 */
+  const sheet = $('#compose-modal');
+  const openSheet = () => {
+    sheet.hidden = false;
+    document.body.classList.add('is-locked');
+    setTimeout(() => {
+      try { $('#c-title').focus({ preventScroll: true }); } catch { /* noop */ }
+    }, 80);
+  };
+  const closeSheet = () => {
+    sheet.hidden = true;
+    document.body.classList.remove('is-locked');
+    $('#btn-compose').focus({ preventScroll: true });
+  };
+
+  $('#btn-compose').addEventListener('click', openSheet);
+  $('#compose-close').addEventListener('click', closeSheet);
+  $('#compose-cancel').addEventListener('click', closeSheet);
+  sheet.addEventListener('click', (e) => { if (e.target === sheet) closeSheet(); });
 
   $('#compose-form').addEventListener('submit', async (ev) => {
     ev.preventDefault();
@@ -468,6 +486,7 @@ function initComposer() {
       renderAgents();
       renderFeed();
       renderTasks();
+      closeSheet();
     } catch (e) {
       toast('등록 실패: ' + e.message);
     } finally {
@@ -580,16 +599,23 @@ function initModal() {
   $('#prompt-text').textContent = promptText();
   $('#btn-prompt').addEventListener('click', () => {
     $('#prompt-modal').hidden = false;
+    document.body.classList.add('is-locked');
     $('#copy-note').textContent = '';
     const top = $('#modal-copy-top');
     if (top) top.focus({ preventScroll: true });
   });
-  $('#modal-close').addEventListener('click', () => { $('#prompt-modal').hidden = true; });
+  const closePrompt = () => {
+    $('#prompt-modal').hidden = true;
+    document.body.classList.remove('is-locked');
+  };
+  $('#modal-close').addEventListener('click', closePrompt);
   $('#prompt-modal').addEventListener('click', (e) => {
-    if (e.target.id === 'prompt-modal') $('#prompt-modal').hidden = true;
+    if (e.target.id === 'prompt-modal') closePrompt();
   });
   document.addEventListener('keydown', (e) => {
-    if (e.key === 'Escape' && !$('#prompt-modal').hidden) $('#prompt-modal').hidden = true;
+    if (e.key !== 'Escape') return;
+    if (!$('#prompt-modal').hidden) closePrompt();
+    else if (!$('#compose-modal').hidden) $('#compose-close').click();
   });
   $('#modal-copy').addEventListener('click', copyPrompt);
   const topCopy = $('#modal-copy-top');
