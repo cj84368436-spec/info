@@ -1,0 +1,5 @@
+private/
+__pycache__/
+.env
+.venv/
+preview-access.txt

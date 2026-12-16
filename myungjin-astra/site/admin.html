@@ -1,0 +1,43 @@
+<!doctype html><html lang="ko"><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+<link rel="icon" href="/assets/mark.svg"><title>명진금속 견적 관리</title><link rel="stylesheet" href="/style.css">
+<style>
+body{background:#f1f3f5;padding:36px 5%;max-width:1300px;margin:auto}
+section{padding:20px;background:white;margin:16px 0;overflow:auto}
+table{border-collapse:collapse;width:100%;white-space:nowrap}
+th,td{text-align:left;padding:12px;border-bottom:1px solid #ccc}
+form{display:flex;gap:14px;align-items:end;flex-wrap:wrap}
+form button,a{background:#172132;color:white;padding:12px;display:inline-block}
+input:not([type=checkbox]){margin-bottom:0}
+pre{white-space:pre-wrap;overflow-wrap:anywhere;font:inherit;line-height:1.6}
+aside{position:sticky;top:0;background:#a53b08;color:white;padding:15px}
+</style>
+<h2>명진금속 견적 관리</h2>
+{% macro token() %}<input type="hidden" name="csrf" value="{{ session.csrf }}">{% endmacro %}
+{% if not session.admin %}
+<form method="post">{{ token() }}<label>관리자 암호<input type="password" name="password" required autocomplete="current-password"></label><button>로그인</button></form><p>{{ error }}</p>
+{% else %}
+<form method="post">{{ token() }}<button name="logout">로그아웃</button></form>
+<aside hidden><a href="/admin">새 견적이 있습니다. 새로고침 ↻</a></aside>
+<section><h3>{{ month }} 접수 {{ current }}건 · 유입 경로별 집계</h3>
+<table><tr><th>유입</th>{% for k in ['페이지 조회','전화 클릭','견적 시작','접수','도면·사진 포함','계약','금액(원)'] %}<th>{{ k }}</th>{% endfor %}<th>접수율</th><th>계약률</th></tr>
+{% for src,counts in metrics.items() %}<tr><td>{{ src }}</td>{% for k in ['방문','전화 클릭','견적 시작','접수','도면·사진 포함','계약','금액'] %}<td>{{ '{:,}'.format(counts.get(k,0)) }}</td>{% endfor %}<td>{{ '%.1f%%'|format(100*counts.get('접수',0)/counts['견적 시작']) if counts.get('견적 시작') else '—' }}</td><td>{{ '%.1f%%'|format(100*counts.get('계약',0)/counts['보관']) if counts.get('보관') else '—' }}</td></tr>{% endfor %}</table>
+<p>접수율은 누적 견적 시작 대비 접수 비율입니다. 계약률은 보관 중인 접수 건 중 계약 상태의 비율입니다. 계약 건수와 금액은 보관 중인 {{ days }}일 이내 접수분 기준입니다.</p></section>
+{% for o in orders %}
+<section><h3>{{ o.status }} · {{ o.service }}</h3>
+<p>{{ o.created|kst }} · {{ o.id }} · {{ o.source }}</p>
+<strong>{{ o.phone }}　{{ o.material }}　{{ o.qty }}{% if o.qty %}개{% endif %}</strong>
+<pre>{{ o.spec }}</pre>
+{% for f in db.execute('SELECT id,name FROM files WHERE ref=?',(o.id,)) %}<a href="/admin/file/{{ f.id }}">{{ f.name }} ↓</a>{% endfor %}
+<form method="post">{{ token() }}<input type="hidden" name="ref" value="{{ o.id }}"><label>진행 상태<select name="status">{% for s in states %}<option {{ 'selected' if s==o.status }}>{{ s }}</option>{% endfor %}</select></label>
+<label>계약 금액(원)<input type="number" name="amount" min="0" value="{{ o.amount }}"></label><button>기록 저장</button></form>
+{% for h in db.execute('SELECT * FROM history WHERE ref=? ORDER BY stamp DESC',(o.id,)) %}<p>{{ h.stamp|kst }} · {{ h.status }}</p>{% endfor %}
+</section>
+{% else %}<section>접수된 견적이 없습니다.</section>{% endfor %}
+<script>
+const newest={{ (orders[0].id if orders else '')|tojson }}
+setInterval(async()=>{
+ const r=await fetch('/admin/latest')
+ if(r.ok && (await r.json()).id!==newest)document.querySelector('aside').hidden=false
+},30000)
+</script>
+{% endif %}</html>
