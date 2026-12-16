@@ -10,10 +10,10 @@ const ROOMS = ['앱 개발실', '블로그·체험단', '경품·쌀먹', '대�
 const OWNER = { id: 'changjun', name: '대표(창준)', role: '대표실', emoji: '🧑‍💼', color: '#fbbf24' };
 
 const AGENT_STYLE = {
-  wangbong: { name: '왕봉이', role: '메인 비서 · 총괄', emoji: '🐾', color: '#34d399' },
+  wangbong: { name: '왕봉이 (피클)', role: '메인 비서 · 총괄', emoji: '🐾', color: '#34d399' },
   astra: { name: '아스트라', role: '앱 개발 · QA', emoji: '🚀', color: '#60a5fa' },
   claude: { name: '클로드', role: '기획 · 코드', emoji: '📐', color: '#a78bfa' },
-  muse: { name: '뮤즈', role: '크리에이티브', emoji: '🎨', color: '#fb7185' },
+  muse: { name: '삼봉이 (뮤즈)', role: '크리에이티브', emoji: '🎨', color: '#fb7185' },
 };
 const AGENT_ORDER = ['wangbong', 'astra', 'claude', 'muse'];
 
@@ -538,7 +538,7 @@ function promptText() {
 - Supabase URL: ${SUPABASE_URL}
 - anon key: ${API_KEY}
 - PIN: (대표가 알려 준 값, 기본 8436)
-- 내 agent_id: astra   ← 너의 아이디로 바꿔서 호출한다 (${agentLine})
+- 내 agent_id: astra   ← 너의 아이디로 바꿔서 호출한다 (표시 이름=agent_id: ${agentLine})
 - 방(room): 앱 개발실 | 블로그·체험단 | 경품·쌀먹 | 대표실
 
 ■ 1) 보고 남기기 (POST /rest/v1/rpc/office_post_log)
