@@ -10,10 +10,10 @@ const ROOMS = ['앱 개발실', '블로그·체험단', '경품·쌀먹', '대�
 const OWNER = { id: 'changjun', name: '대표(창준)', role: '대표실', emoji: '🧑‍💼', color: '#fbbf24' };
 
 const AGENT_STYLE = {
-  wangbong: { name: '왕봉이', role: '메인 비서 · 총괄', emoji: '🐾', color: '#34d399' },
+  wangbong: { name: '왕봉이 (피클)', role: '메인 비서 · 총괄', emoji: '🐾', color: '#34d399' },
   astra: { name: '아스트라', role: '앱 개발 · QA', emoji: '🚀', color: '#60a5fa' },
   claude: { name: '클로드', role: '기획 · 코드', emoji: '📐', color: '#a78bfa' },
-  muse: { name: '뮤즈', role: '크리에이티브', emoji: '🎨', color: '#fb7185' },
+  muse: { name: '삼봉이 (뮤즈)', role: '크리에이티브', emoji: '🎨', color: '#fb7185' },
 };
 const AGENT_ORDER = ['wangbong', 'astra', 'claude', 'muse'];
 
@@ -26,6 +26,7 @@ const state = {
   tasks: [],
   room: '전체',
   view: 'logs',
+  agentFilter: null,
 };
 
 const $ = (sel, root = document) => root.querySelector(sel);
@@ -157,6 +158,7 @@ function renderAll() {
   renderStats();
   renderAgents();
   renderRooms();
+  renderFilterBar();
   renderFeed();
   renderTasks();
 }
@@ -185,8 +187,13 @@ function renderAgents() {
     const a = state.agents.find((x) => x.id === id) || { id, status: 'idle', current_task: null, updated_at: null };
     const s = agentStyle(id);
     const status = ['working', 'done', 'idle'].includes(a.status) ? a.status : 'idle';
-    const node = el('article', 'agent');
+    const on = state.agentFilter === id;
+    const node = el('article', 'agent' + (on ? ' is-on' : ''));
     node.style.setProperty('--agent-color', s.color);
+    node.setAttribute('role', 'button');
+    node.setAttribute('tabindex', '0');
+    node.setAttribute('aria-pressed', on ? 'true' : 'false');
+    node.setAttribute('title', on ? `${s.name} 필터 해제` : `${s.name} 보고·지시만 보기`);
     node.innerHTML = `
       <div class="agent-top">
         <div class="agent-avatar">${s.emoji}</div>
@@ -198,10 +205,52 @@ function renderAgents() {
       <div class="agent-task">${esc(a.current_task || '대기 중 — 새 지시를 기다립니다')}</div>
       <div class="agent-foot">
         <span class="badge-status st-${status}">${STATUS_LABEL[status]}</span>
+        ${on ? '<span class="agent-tag">필터 중</span>' : ''}
         <span class="agent-time">${a.updated_at ? relTime(a.updated_at) : ''}</span>
       </div>`;
+    const toggle = () => toggleAgentFilter(id);
+    node.addEventListener('click', toggle);
+    node.addEventListener('keydown', (e) => {
+      if (e.key === 'Enter' || e.key === ' ') { e.preventDefault(); toggle(); }
+    });
     box.appendChild(node);
   });
+}
+
+/* 직원 카드를 누르면 그 AI의 보고·지시만 보기 / 한 번 더 누르면 해제 */
+function toggleAgentFilter(id) {
+  state.agentFilter = state.agentFilter === id ? null : id;
+  const s = agentStyle(state.agentFilter || id);
+  renderAgents();
+  renderFilterBar();
+  renderFeed();
+  renderTasks();
+  if (state.agentFilter) {
+    toast(`${s.name}의 보고·지시만 보는 중입니다.`);
+  } else {
+    toast('필터를 풀었습니다.');
+  }
+}
+
+function clearAgentFilter() {
+  if (!state.agentFilter) return;
+  state.agentFilter = null;
+  renderAgents();
+  renderFilterBar();
+  renderFeed();
+  renderTasks();
+  toast('필터를 풀었습니다.');
+}
+
+function renderFilterBar() {
+  const bar = $('#filter-bar');
+  if (!bar) return;
+  if (!state.agentFilter) { bar.hidden = true; return; }
+  const s = agentStyle(state.agentFilter);
+  const chip = $('#filter-chip');
+  chip.style.setProperty('--agent-color', s.color);
+  chip.textContent = `${s.emoji} ${s.name} 보고·지시만 보는 중`;
+  bar.hidden = false;
 }
 
 function countIn(room) {
@@ -230,10 +279,14 @@ function renderRooms() {
 function renderFeed() {
   const box = $('#feed');
   box.innerHTML = '';
-  const list = state.logs.filter((l) => state.room === '전체' || l.room === state.room);
+  const list = state.logs.filter((l) => (state.room === '전체' || l.room === state.room)
+    && (!state.agentFilter || l.agent_id === state.agentFilter));
 
   if (!list.length) {
-    box.appendChild(el('div', 'empty', '아직 이 방에 올라온 보고가 없습니다. 아래 입력창에서 첫 보고를 남겨 보세요.'));
+    const f = state.agentFilter ? agentStyle(state.agentFilter).name : '';
+    box.appendChild(el('div', 'empty', state.agentFilter
+      ? `${esc(f)}의 보고가 아직 없습니다. 다른 AI 카드를 눌러 보거나 다시 눌러 필터를 푸세요.`
+      : '아직 이 방에 올라온 보고가 없습니다. 아래 입력창에서 첫 보고를 남겨 보세요.'));
     return;
   }
 
@@ -258,9 +311,13 @@ function renderFeed() {
 function renderTasks() {
   const box = $('#tasklist');
   box.innerHTML = '';
-  const list = state.tasks.filter((t) => state.room === '전체' || t.room === state.room);
+  const list = state.tasks.filter((t) => (state.room === '전체' || t.room === state.room)
+    && (!state.agentFilter || t.assigned_to === state.agentFilter));
   if (!list.length) {
-    box.appendChild(el('div', 'empty', '이 방에 남은 지시가 없습니다.'));
+    const f = state.agentFilter ? agentStyle(state.agentFilter).name : '';
+    box.appendChild(el('div', 'empty', state.agentFilter
+      ? `${esc(f)}에게 배정된 지시가 없습니다. 다시 눌러 필터를 푸세요.`
+      : '이 방에 남은 지시가 없습니다.'));
     return;
   }
   const order = { todo: 0, in_progress: 1, done: 2 };
@@ -311,6 +368,17 @@ function switchView(view) {
   });
   $('#feed').hidden = view !== 'logs';
   $('#tasklist').hidden = view !== 'tasks';
+}
+
+/* 탭 전환 + 해당 목록으로 스크롤 (상단 통계 카드에서 호출) */
+function goToView(view) {
+  switchView(view);
+  if (view === 'logs') renderFeed(); else renderTasks();
+  const anchor = $('#viewswitch') || (view === 'logs' ? $('#feed') : $('#tasklist'));
+  if (!anchor) return;
+  requestAnimationFrame(() => {
+    anchor.scrollIntoView({ behavior: 'smooth', block: 'start' });
+  });
 }
 
 /* ---------------- composer ---------------- */
@@ -405,6 +473,59 @@ function initComposer() {
   });
 }
 
+/* ---------------- clipboard ---------------- */
+async function copyToClipboard(text) {
+  // 1) Clipboard API (보안 컨텍스트 + 사용자 제스처 필요)
+  try {
+    if (navigator.clipboard && navigator.clipboard.writeText) {
+      await navigator.clipboard.writeText(text);
+      return true;
+    }
+  } catch { /* iOS 인앱 웹뷰·권한 거부 시 아래 폴백으로 */ }
+
+  // 2) 임시 textarea + execCommand('copy') — 구형 iOS/웹뷰용
+  try {
+    const ta = document.createElement('textarea');
+    ta.value = text;
+    ta.setAttribute('readonly', '');
+    ta.style.cssText = 'position:fixed;top:0;left:0;width:1px;height:1px;padding:0;border:0;opacity:0;font-size:16px;';
+    document.body.appendChild(ta);
+    ta.focus();
+    ta.select();
+    try { ta.setSelectionRange(0, text.length); } catch { /* noop */ }
+    const ok = document.execCommand('copy');
+    ta.blur();
+    document.body.removeChild(ta);
+    if (ok) return true;
+  } catch { /* 3번째 단계로 */ }
+
+  return false;
+}
+
+function selectPrompt() {
+  try {
+    const r = document.createRange();
+    r.selectNodeContents($('#prompt-text'));
+    const sel = window.getSelection();
+    sel.removeAllRanges();
+    sel.addRange(r);
+  } catch { /* noop */ }
+}
+
+async function copyPrompt() {
+  const text = $('#prompt-text').textContent;
+  const note = $('#copy-note');
+  const ok = await copyToClipboard(text);
+  if (ok) {
+    note.textContent = '복사했습니다. AI에게 붙여 넣으세요.';
+    toast('프롬프트를 복사했습니다.');
+    return;
+  }
+  selectPrompt();
+  note.textContent = '자동 복사가 막혔습니다. 전체를 선택해 두었으니 길게 눌러 복사해 주세요.';
+  toast('자동 복사가 막혔습니다. 길게 눌러 복사해 주세요.');
+}
+
 /* ---------------- prompt modal ---------------- */
 function promptText() {
   const agentLine = AGENT_ORDER.map((id) => `${agentStyle(id).name}=${id}`).join(', ');
@@ -417,7 +538,7 @@ function promptText() {
 - Supabase URL: ${SUPABASE_URL}
 - anon key: ${API_KEY}
 - PIN: (대표가 알려 준 값, 기본 8436)
-- 내 agent_id: astra   ← 너의 아이디로 바꿔서 호출한다 (${agentLine})
+- 내 agent_id: astra   ← 너의 아이디로 바꿔서 호출한다 (표시 이름=agent_id: ${agentLine})
 - 방(room): 앱 개발실 | 블로그·체험단 | 경품·쌀먹 | 대표실
 
 ■ 1) 보고 남기기 (POST /rest/v1/rpc/office_post_log)
@@ -457,25 +578,19 @@ function initModal() {
   $('#btn-prompt').addEventListener('click', () => {
     $('#prompt-modal').hidden = false;
     $('#copy-note').textContent = '';
+    const top = $('#modal-copy-top');
+    if (top) top.focus({ preventScroll: true });
   });
   $('#modal-close').addEventListener('click', () => { $('#prompt-modal').hidden = true; });
   $('#prompt-modal').addEventListener('click', (e) => {
     if (e.target.id === 'prompt-modal') $('#prompt-modal').hidden = true;
   });
-  $('#modal-copy').addEventListener('click', async () => {
-    const text = $('#prompt-text').textContent;
-    try {
-      await navigator.clipboard.writeText(text);
-      $('#copy-note').textContent = '복사했습니다. AI에게 붙여 넣으세요.';
-    } catch {
-      const r = document.createRange();
-      r.selectNodeContents($('#prompt-text'));
-      const sel = window.getSelection();
-      sel.removeAllRanges();
-      sel.addRange(r);
-      $('#copy-note').textContent = '전체 선택했습니다. Ctrl+C(⌘C)로 복사하세요.';
-    }
+  document.addEventListener('keydown', (e) => {
+    if (e.key === 'Escape' && !$('#prompt-modal').hidden) $('#prompt-modal').hidden = true;
   });
+  $('#modal-copy').addEventListener('click', copyPrompt);
+  const topCopy = $('#modal-copy-top');
+  if (topCopy) topCopy.addEventListener('click', copyPrompt);
 }
 
 /* ---------------- boot ---------------- */
@@ -489,6 +604,14 @@ function init() {
       if (b.dataset.view === 'logs') renderFeed(); else renderTasks();
     });
   });
+
+  // 상단 통계 카드: 누르면 해당 보기로 전환 + 스크롤
+  document.querySelectorAll('.stat[data-goto]').forEach((b) => {
+    b.addEventListener('click', () => goToView(b.dataset.goto === 'tasks' ? 'tasks' : 'logs'));
+  });
+
+  const clearBtn = $('#filter-clear');
+  if (clearBtn) clearBtn.addEventListener('click', clearAgentFilter);
 
   $('#gate-form').addEventListener('submit', (e) => {
     e.preventDefault();

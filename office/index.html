@@ -6,7 +6,7 @@
 <meta name="robots" content="noindex, nofollow" />
 <meta name="theme-color" content="#0b1020" />
 <title>창준 스튜디오</title>
-<link rel="stylesheet" href="style.css?v=20261216c" />
+<link rel="stylesheet" href="style.css?v=20261216d" />
 </head>
 <body>
 
@@ -39,9 +39,9 @@
       </div>
 
       <div class="stats" id="stats">
-        <div class="stat"><span class="stat-label">출근 중 AI</span><b id="stat-working">0</b></div>
-        <div class="stat"><span class="stat-label">오늘 보고</span><b id="stat-today">0</b></div>
-        <div class="stat"><span class="stat-label">내 지시</span><b id="stat-todo">0</b></div>
+        <button class="stat" type="button" data-goto="logs" title="보고 타임라인 보기"><span class="stat-label">출근 중 AI</span><b id="stat-working">0</b></button>
+        <button class="stat" type="button" data-goto="logs" title="오늘 보고 타임라인 보기"><span class="stat-label">오늘 보고</span><b id="stat-today">0</b></button>
+        <button class="stat" type="button" data-goto="tasks" title="내 지시 목록 보기"><span class="stat-label">내 지시</span><b id="stat-todo">0</b></button>
       </div>
 
       <div class="top-actions">
@@ -61,12 +61,18 @@
     <nav class="rooms" id="rooms" aria-label="부서별 방"></nav>
 
     <!-- 보기 전환 -->
-    <div class="viewswitch">
+    <div class="viewswitch" id="viewswitch">
       <div class="seg" role="tablist">
         <button class="seg-btn is-on" data-view="logs" role="tab" type="button">보고 타임라인</button>
         <button class="seg-btn" data-view="tasks" role="tab" type="button">내 지시 <span class="badge" id="todo-badge">0</span></button>
       </div>
       <span class="updated" id="updated"></span>
+    </div>
+
+    <!-- AI 필터 표시 -->
+    <div class="filter-bar" id="filter-bar" hidden>
+      <span class="filter-chip" id="filter-chip"></span>
+      <button class="filter-clear" id="filter-clear" type="button">필터 해제 ✕</button>
     </div>
 
     <!-- 타임라인 -->
@@ -105,7 +111,10 @@
   <div class="modal-card">
     <div class="modal-head">
       <h2>AI 출근 연동 프롬프트</h2>
-      <button class="btn btn-ghost" id="modal-close" type="button" aria-label="닫기">닫기</button>
+      <div class="modal-head-actions">
+        <button class="btn btn-accent" id="modal-copy-top" type="button">전체 복사</button>
+        <button class="btn btn-ghost" id="modal-close" type="button" aria-label="닫기">닫기</button>
+      </div>
     </div>
     <p class="modal-desc">아래 내용을 통째로 복사해서 아스트라(GPT)·클로드·뮤즈에게 붙여 넣으면, 그 AI가 이 사무실에 출근해 보고를 남깁니다.</p>
     <pre id="prompt-text" class="prompt-text"></pre>
@@ -118,6 +127,6 @@
 
 <div id="toast" class="toast" hidden></div>
 
-<script src="app.js?v=20261216c"></script>
+<script src="app.js?v=20261216d"></script>
 </body>
 </html>
