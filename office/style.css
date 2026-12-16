@@ -229,6 +229,8 @@ b { font-weight: 700; }
 .agent-tag {
   display: inline-flex;
   align-items: center;
+  flex: 0 0 auto;
+  white-space: nowrap;
   padding: 2px 7px;
   border-radius: 999px;
   font-size: 10.5px;
@@ -265,12 +267,14 @@ b { font-weight: 700; }
   overflow: hidden;
   min-height: 2.5em;
 }
-.agent-foot { margin-top: 10px; display: flex; align-items: center; justify-content: space-between; gap: 8px; }
-.agent-time { font-size: 11px; color: var(--muted2); }
+.agent-foot { margin-top: 10px; display: flex; align-items: center; justify-content: space-between; gap: 5px 8px; flex-wrap: wrap; }
+.agent-time { font-size: 11px; color: var(--muted2); white-space: nowrap; }
 
 .badge-status {
   display: inline-flex;
   align-items: center;
+  flex: 0 0 auto;
+  white-space: nowrap;
   gap: 5px;
   padding: 3px 8px;
   border-radius: 999px;
