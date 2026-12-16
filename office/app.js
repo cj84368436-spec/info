@@ -377,7 +377,10 @@ function goToView(view) {
   const anchor = $('#viewswitch') || (view === 'logs' ? $('#feed') : $('#tasklist'));
   if (!anchor) return;
   requestAnimationFrame(() => {
-    anchor.scrollIntoView({ behavior: 'smooth', block: 'start' });
+    const bar = document.querySelector('.topbar');
+    const offset = (bar ? bar.getBoundingClientRect().height : 0) + 8;
+    const y = Math.max(0, anchor.getBoundingClientRect().top + window.scrollY - offset);
+    window.scrollTo({ top: y, behavior: 'smooth' });
   });
 }
 
