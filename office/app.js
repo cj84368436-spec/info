@@ -390,10 +390,10 @@ function goToView(view) {
 /* ---------------- composer ---------------- */
 function initComposer() {
   const author = $('#c-author');
-  author.innerHTML = `<option value="${OWNER.id}">${OWNER.emoji} ${OWNER.name} — 지시</option>` +
+  author.innerHTML = `<option value="${OWNER.id}">${OWNER.emoji} ${OWNER.name}</option>` +
     AGENT_ORDER.map((id) => {
       const s = agentStyle(id);
-      return `<option value="${id}">${s.emoji} ${s.name} — 보고</option>`;
+      return `<option value="${id}">${s.emoji} ${s.name}</option>`;
     }).join('');
 
   const room = $('#c-room');

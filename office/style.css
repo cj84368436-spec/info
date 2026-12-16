@@ -179,7 +179,7 @@ h1, h2, h3, p { margin: 0; }
 .brand-live {
   display: inline-flex;
   align-items: center;
-  gap: 4px;
+  gap: 0;
   flex: 0 0 auto;
   padding: 2px 8px 2px 6px;
   border-radius: 999px;
@@ -195,9 +195,11 @@ h1, h2, h3, p { margin: 0; }
   height: 6px;
   border-radius: 50%;
   background: var(--emerald);
+  margin-right: 4px;
   box-shadow: 0 0 0 0 rgba(16, 185, 129, 0.5);
   animation: live 2.4s infinite;
 }
+.brand-live .live-word { margin-left: 1px; }
 .brand-live b { font-weight: 800; font-variant-numeric: tabular-nums; }
 @keyframes live {
   0% { box-shadow: 0 0 0 0 rgba(16, 185, 129, 0.45); }
@@ -578,6 +580,7 @@ h1, h2, h3, p { margin: 0; }
 }
 .card-title {
   margin-top: 9px;
+  max-width: 78ch;
   font-size: 14.5px;
   font-weight: 700;
   line-height: 1.42;
@@ -587,6 +590,7 @@ h1, h2, h3, p { margin: 0; }
 }
 .card-body {
   margin-top: 5px;
+  max-width: 78ch;
   color: var(--ink-2);
   font-size: 13px;
   line-height: 1.62;
@@ -899,8 +903,8 @@ select.field {
   #viewswitch, #feed, #tasklist, #agents, #rooms { scroll-margin-top: 66px; }
 }
 
-@media (max-width: 400px) {
-  .brand-live .live-text { display: none; }
+@media (max-width: 364px) {
+  .brand-live .live-word { display: none; }
   .brand-live { padding: 2px 6px; }
   .brand strong { font-size: 14px; }
 }
