@@ -22,49 +22,6 @@ function onView(element,ratio,run){
   observer.observe(element)
 }
 
-function engrave(){
-  const word=$('.engrave')
-  if(!word || reduce.matches || location.hash || scrollY>60)return
-  try{
-    if(sessionStorage.getItem('metalIntro'))return
-    sessionStorage.setItem('metalIntro','1')
-  }catch{}
-  // Match the font's glyph origins, including the headline's negative tracking.
-  const size=parseFloat(getComputedStyle(word).fontSize)
-  const baseline=document.createElement('i')
-  baseline.style.display='inline-block'
-  word.append(baseline)
-  const box=word.getBoundingClientRect()
-  const y=baseline.getBoundingClientRect().top-box.top
-  baseline.remove()
-  const ns='http://www.w3.org/2000/svg'
-  const trace=document.createElementNS(ns,'svg')
-  trace.setAttribute('aria-hidden','true')
-  trace.classList.add('trace')
-  const lines=contours.map((d,i)=>{
-    const r=new Range()
-    r.setStart(word.firstChild,i)
-    r.setEnd(word.firstChild,i+1)
-    const x=r.getBoundingClientRect().left-box.left
-    const path=document.createElementNS(ns,'path')
-    path.setAttribute('transform','translate('+x+' '+y+') scale('+size/em+' '+(-size/em)+')')
-    path.setAttribute('d',d)
-    path.setAttribute('pathLength',1)
-    path.setAttribute('stroke-dasharray','0.32 1')
-    path.style.strokeWidth=String(em*2.5/size)
-    trace.append(path)
-    return path
-  })
-  word.append(trace)
-  tween(1250,t=>{
-    lines.forEach((path,i)=>{
-      const progress=(t-i*.18)/.46
-      path.style.opacity=progress<0||progress>=1?0:1
-      path.setAttribute('stroke-dashoffset',.32-1.32*progress)
-    })
-  },()=>trace.remove())
-}
-document.fonts.ready.then(engrave)
 onView($('.stats'),.6,()=>{
   const stats=Array.from(document.querySelectorAll('.stats b'),el=>[el,Number(el.textContent)])
   tween(1000,t=>stats.forEach(([el,n])=>el.textContent=Math.round(n*(1-(1-t)**3))))
