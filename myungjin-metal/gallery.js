@@ -1,44 +1,43 @@
+const specimens = [...document.querySelectorAll('.object img')]
+const profiles = [...document.querySelectorAll('.profiles button')]
+profiles.forEach((button, i) => button.onclick = () => {
+  profiles.forEach((item, j) => {
+    item.setAttribute('aria-pressed', i === j)
+    specimens[j].hidden = i !== j
+  })
+  if (!reduce.matches && !document.querySelector('.object.live')) specimens[i].animate([
+    {opacity:.1,transform:'translateY(12px) rotate(-4deg) scale(.94)'},
+    {opacity:1,transform:'none'}
+  ],{duration:680,easing:'cubic-bezier(.18,.74,.21,1)'})
+})
+
+document.querySelectorAll('.rail').forEach(rail => {
+  const track = rail.querySelector('.gallery')
+  const [back, next] = rail.querySelectorAll('.paging button')
+  const count = rail.querySelector('output')
+  const stride = () => track.children[1].offsetLeft - track.children[0].offsetLeft
+  function sync() {
+    const first = Math.round(track.scrollLeft / stride())
+    back.disabled = track.scrollLeft < 1
+    next.disabled = track.scrollLeft + track.clientWidth >= track.scrollWidth - 1
+    const total = track.children.length
+    const last = next.disabled ? total : first + 1
+    count.value = last + ' / ' + total
+  }
+  function move(direction) {
+    track.scrollBy({left:direction * stride(),behavior:reduce.matches?'instant':'smooth'})
+  }
+  back.onclick = () => move(-1)
+  next.onclick = () => move(1)
+  track.addEventListener('scroll',sync)
+  new ResizeObserver(sync).observe(track)
+  sync()
+})
+
 document.addEventListener('DOMContentLoaded', async () => {
-  const hero = document.querySelector('.hero')
-  const layers = [...hero.querySelectorAll('.mask-img')]
-  const buttons = [...hero.querySelectorAll('.frames button')]
-  const caption = hero.querySelector('.frames span')
   const indexLinks = [...document.querySelectorAll('.flow-index a')]
   const photos = [...document.querySelectorAll('.flow-photos figure')]
-  const titles = ['공장 전경', '레이저 가공 예시', '절곡 설비', '용접 예시']
-  let current = 0
-  let trigger, lenis
-
-  function paint(progress) {
-    const position = progress * layers.length
-    layers.forEach((layer, i) => {
-      const amount = Math.min(1, Math.max(0, position - i))
-      // Only the layer currently opening needs a new gradient on this frame.
-      if (layer.dataset.amount === String(amount)) return
-      layer.dataset.amount = amount
-      const left = 50 - amount * 50
-      const right = 50 + amount * 50
-      const deg = 90 + amount * 40
-      const mask = amount === 0 || amount === 1 ? 'none' :
-        `linear-gradient(${deg}deg, black ${left}%, transparent ${left}%, transparent ${right}%, black ${right}%)`
-      layer.style.visibility = amount === 1 ? 'hidden' : 'visible'
-      layer.style.maskImage = mask
-      layer.style.webkitMaskImage = mask
-    })
-    const visible = Math.round(position)
-    if (visible === current) return
-    current = visible
-    buttons.forEach((button,i) => button.setAttribute('aria-pressed', i === current))
-    caption.textContent = titles[current]
-  }
-
-  buttons.forEach((button,i) => button.addEventListener('click', () => {
-    const progress = i / layers.length
-    if (!trigger) return paint(progress)
-    const y = trigger.start + (trigger.end - trigger.start) * progress
-    if (lenis) lenis.scrollTo(y, {duration:.85})
-    else window.scrollTo({top:y, behavior:'smooth'})
-  }))
+  let lenis
 
   // Keep the CDN as the primary source. Retry missing libraries from the static host.
   for (const [name, file] of [['gsap','gsap'], ['ScrollTrigger','ScrollTrigger'], ['Lenis','lenis']]) {
@@ -76,22 +75,15 @@ document.addEventListener('DOMContentLoaded', async () => {
       gsap.ticker.add(tick)
       gsap.ticker.lagSmoothing(0)
     }
-    const state = {progress:0}
-    const animation = gsap.to(state, {
-      progress:1, ease:'none', paused:true,
-      onUpdate:() => paint(state.progress)
+    gsap.to('.identity h1 b',{xPercent:i=>i ? 9 : -12,ease:'none',
+      scrollTrigger:{trigger:'.cover',start:'top top',end:'bottom top',scrub:.65}})
+    gsap.to('.object',{
+      yPercent: desktop ? -8 : -4, rotation:desktop ? 6 : 3, ease:'none',
+      scrollTrigger:{trigger:'.cover',start:'top top',end:'bottom top',scrub:.65}
     })
-    trigger = ScrollTrigger.create({
-      trigger:hero,
-      start:'top top',
-      end:() => '+=' + Math.round(hero.offsetHeight * (desktop ? 3 : 1.25)),
-      pin:true, pinSpacing:true,
-      scrub:desktop ? 1 : .22,
-      animation,
-      onLeave:scrollHeader, onEnterBack:scrollHeader,
-      onRefresh:self => { paint(self.progress); scrollHeader() }
-    })
-
+    gsap.fromTo('.plant',{clipPath:'inset(0 12% 0 12%)'},
+      {clipPath:'inset(0 0% 0 0%)',ease:'none',
+       scrollTrigger:{trigger:'.plant',start:'top bottom',end:'top 10%',scrub:.45}})
     photos.forEach((figure,i) => {
       const active = () => indexLinks.forEach((link,j) => {
         if (i === j) link.setAttribute('aria-current','step')
@@ -114,20 +106,12 @@ document.addEventListener('DOMContentLoaded', async () => {
         .fromTo(print.querySelector('img'),{scale:1.12},{scale:1,duration:1.15,ease:'power2.out'},0)
         .from(figure.querySelector('figcaption'),{y:26,opacity:0,duration:.55},.56)
     })
-    document.querySelectorAll('.gallery button').forEach((button,i) => {
-      gsap.from(button.querySelector('.print'),{
-        clipPath:'inset(0 0 100% 0)',y:desktop ? 54 : 24,
-        duration:desktop ? 1.16 : .75, delay:desktop ? (i%2)*.08 : 0,
-        ease:'power3.out',scrollTrigger:{trigger:button,start:'top 97%',once:true}
-      })
-    })
-
     // A jump to a section must also interrupt a pending wheel interpolation.
     function jump(event) {
       const link = event.target.closest('a[href^="#"]')
       if (!link || event.defaultPrevented || event.ctrlKey || event.metaKey || event.shiftKey || event.altKey) return
       const target = document.getElementById(link.hash.slice(1))
-      if (!target || !lenis) return
+      if (!target || !lenis || link.closest('dialog')) return
       event.preventDefault()
       const offset = -parseFloat(getComputedStyle(document.documentElement).scrollPaddingTop)
       history.pushState(null,'',link.hash)
@@ -146,17 +130,9 @@ document.addEventListener('DOMContentLoaded', async () => {
       gsap.ticker.remove(tick)
       modalObserver.disconnect()
       lenis?.destroy()
-      lenis = trigger = null
-      paint(0)
+      lenis = null
       indexLinks.forEach(link => link.removeAttribute('aria-current'))
     }
   })
-  // The browser may have followed a deep link before pinSpacing was added.
-  const initialTarget = document.getElementById(location.hash.slice(1))
-  if (trigger && initialTarget && !hero.contains(initialTarget)) {
-    initialTarget.scrollIntoView({behavior:'instant'})
-    ScrollTrigger.update()
-    scrollHeader()
-  }
   document.fonts.ready.then(() => ScrollTrigger.refresh())
 })

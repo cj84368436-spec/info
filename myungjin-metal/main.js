@@ -1,29 +1,9 @@
 const $ = selector => document.querySelector(selector)
-const header = $('header')
-function toggleMenu(open){
-  header.classList.toggle('open',open)
-  if(open) $('#navigation a').focus({preventScroll:true})
-  $('#menu').setAttribute('aria-expanded',open)
-  $('#menu').setAttribute('aria-label',open?'메뉴 닫기':'메뉴 열기')
-}
-header.addEventListener('focusout',e=>{
-  if(e.relatedTarget && !header.contains(e.relatedTarget)) toggleMenu(false)
+const menu = $('#navigation')
+$('#open-nav').onclick = () => menu.showModal()
+menu.addEventListener('click', event => {
+  if (event.target.closest('a')) menu.close()
 })
-$('#menu').onclick=()=>toggleMenu(!header.classList.contains('open'))
-document.addEventListener('click',event=>{
-  if (!event.target.closest('#menu')) toggleMenu(false)
-})
-document.addEventListener('keydown',event=>{
-  if(event.key==='Escape' && header.classList.contains('open')){
-    toggleMenu(false)
-    $('#menu').focus()
-  }
-})
-function scrollHeader(){
-  header.classList.toggle('solid',document.querySelector('.hero').getBoundingClientRect().bottom<=header.offsetHeight+8)
-}
-window.addEventListener('scroll',scrollHeader)
-scrollHeader()
 
 const services=[
   ['절단','Cutting','금속 판재를 필요한 가로·세로 치수에 맞춰 직선으로 자릅니다. 재질과 두께, 완성 치수, 수량을 알려 주세요.',
