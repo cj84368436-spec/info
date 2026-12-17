@@ -1,0 +1,30 @@
+<!doctype html>
+<html lang="ko">
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+{% include 'meta.html' %}
+<meta name="description" content="{{ item[1] }}">
+<link rel="icon" href="/assets/mark.svg">
+<link rel="stylesheet" href="/style.css">
+<body>
+<header class="solid"><div class="bar wrap"><a class="logo" href="/"><img width="46" height="46" src="/assets/mark.svg" alt="">명진금속</a><a class="btn" href="/?quote={{ item[4] }}">견적 문의 ↗</a></div></header>
+<main style="padding-top:90px"><article class="wrap split">
+<div><a href="/#services">← 전체 가공 분야</a>
+<h1 style="font-size:clamp(34px,4vw,60px)">{{ item[0] }}</h1>
+<p>{{ item[1] }}</p><h3 style="margin-top:32px">견적에 필요한 정보</h3>
+<p><strong>{{ item[2] }}</strong></p><p>{{ item[3] }}</p>
+<div class="actions"><a href="/?quote={{ item[4] }}" class="btn">견적 요청 ↗</a><a class="btn dark" href="tel:0317965351">031-796-5351</a></div></div>
+<figure style="margin:0"><img src="/assets/{{ item[5] }}.webp" alt="{{ item[0] }} 관련 참고 이미지"><figcaption style="margin-top:12px">{{ '레이저 가공 예시 이미지' if item[5]=='laser' else '명진금속 현장 사진' }}</figcaption></figure>
+</article>
+<section class="cap"><div class="wrap block"><h2>다른 가공 분야</h2>
+{% for key,o in pages.items() if key!=slug %}<a href="/{{ key }}"><strong>{{ o[0] }}</strong><span>{{ o[2] }}</span><span>↗</span></a>{% endfor %}
+</div></section></main>
+<footer><div class="wrap">경기 광주시 담안길 54-4 · 명진금속　<a href="/#location">오시는 길 ↗</a></div></footer>
+<script>
+const source=['naver','google','instagram','kakao'].find(s=>(new URLSearchParams(location.search).get('utm_source')||document.referrer).toLowerCase().includes(s))||sessionStorage.getItem('source')||'기타'
+sessionStorage.setItem('source',source)
+function count(event){fetch('/event',{method:'POST',headers:{'X-MJ':'1','Content-Type':'application/json'},keepalive:true,body:JSON.stringify({source,event})}).catch(()=>{})}
+count('방문')
+document.querySelector('a[href^="tel"]').onclick=()=>count('전화 클릭')
+</script>
+</body></html>

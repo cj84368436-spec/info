@@ -1,0 +1,99 @@
+<!doctype html>
+<html lang="ko">
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+{% include 'meta.html' %}
+<link rel="icon" href="assets/mark.svg">
+<meta name="description" content="경기 광주시 담안길 54-4 명진금속. 45년 경력의 건축·인테리어 금속 주문 제작 전문 업체. 도면 견적 및 전화 상담 031-796-5351">
+<link rel="preload" href="assets/primary.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="preload" href="assets/laser.webp" as="image" fetchpriority="high">
+<link rel="stylesheet" href="style.css">
+<body id="top">
+<svg width="0" height="0" style="position:absolute" aria-hidden="true"><defs>
+<symbol id="arrow" viewBox="0 0 24 24"><path d="M2 12H21M13 4l8 8-8 8"/></symbol>
+<symbol id="mark" viewBox="0 0 56 34"><g stroke="none"><path fill="#ff631d" d="M0 32 9 2h10l9 16L41 2h10l4 30H44l-2-17-14 18h-3L15 15l-5 17Z"/><path fill="#b53709" d="m19 2 9 16-3 15-10-18Z"/><path fill="#ff9b59" d="m41 2 1 13-14 18h-3l3-15Z"/></g></symbol>
+<symbol id="phone" viewBox="0 0 24 24"><path d="M4 3H8L10 8 7 11Q9 15 13 17L16 14 21 16V20Q21 22 18 21A19 19 0 0 1 3 6Q3 3 4 3Z"/></symbol>
+</defs></svg>
+<a class="skip" href="#services">가공 분야로 건너뛰기</a>
+<header><div class="wrap bar">
+<a href="#top" class="logo"><svg aria-hidden="true" viewBox="0 0 56 34"><use href="#mark"/><path class="logoLine" pathLength="1" d="M0 32 9 2h10l9 16L41 2h10l4 30H44l-2-17-14 18h-3L15 15l-5 17h-10Z"/></svg>명진금속</a>
+<nav id="navigation"><a href="#services">가공 분야</a><a href="#works">제작 사례</a><a href="#factory">보유 설비</a><a href="#about">회사 소개</a><a href="#location">오시는 길</a></nav>
+<a class="quickcall" href="tel:0317965351" aria-label="명진금속 전화 상담 031-796-5351"><svg aria-hidden="true"><use href="#phone"/></svg></a>
+<button class="btn quote">견적 문의 <svg class="up"><use href="#arrow"/></svg></button>
+<button id="menu" aria-label="메뉴" aria-expanded="false" aria-controls="navigation"><svg><path d="M1 6H23M1 13H23M1 20H23"/></svg></button>
+</div></header>
+<main>
+<section class="hero">
+<div class="scene"><i class="heat"></i></div>
+<div class="wrap inner">
+<div class="copy">
+<div class="label">MYUNGJIN METAL</div>
+<div aria-live="polite"><h1>45년의 금속 가공,<br><strong class='engrave'>명진금속<span>.</span></strong></h1>
+<p id="intro">경기 광주 공장 직영　<span>절단 · 절곡 · 레이저 · V컷팅</span></p></div>
+<div class="actions"><button class="btn quote">도면 견적 요청 <svg><use href="#arrow"/></svg></button>
+<a class="btn outline" href="#works">제작 사례 보기 <svg style="transform:rotate(90deg)"><use href="#arrow"/></svg></a></div>
+</div>
+<div class="controls"><button aria-label="이전 슬라이드" id="prev"><svg><use href="#arrow"/></svg></button><button aria-label="다음 슬라이드" id="next"><svg><use href="#arrow"/></svg></button><b id="counter">01</b><i></i>03
+<a href="#services">가공 분야 보기 <svg><use href="#arrow"/></svg></a></div>
+</div></section>
+<section id="services" class="wrap" aria-label="가공 분야"></section>
+<section class="wrap block" id="works"><h2>제작 사례</h2>
+<div class="process">
+<div class="showcase"><div class="model" role="img" aria-label="절곡 원리를 보여주는 예시 도면과 입체 모형, 명진금속의 실제 절곡물 사진">
+<svg viewBox="0 0 560 340" aria-hidden="true">
+<defs><linearGradient id="steel" x2=".3" y2="1"><stop stop-color="#8b9ba9"/><stop offset=".43" stop-color="#edf2f6"/><stop offset="1" stop-color="#889bae"/></linearGradient></defs>
+<g id="sheet"><path/><path/><path/></g>
+<g id="guides" stroke="#ff7939" stroke-width="1.5"><path stroke-dasharray="6 5" d="M86 126H474M86 214H474"/><path d="M86 66V38M474 66V38M86 46H474M81 51l10-10m378 10 10-10M490 126h26m-26 88h26m-10-88v88m-5-83 10-10m-10 98 10-10"/></g>
+<g id="notes" fill="#fff" stroke="none" font-size="15" text-anchor="middle"><text x="280" y="34">길이</text><text x="533" y="175">폭</text><text x="280" y="309">점선은 접는 위치입니다</text></g>
+</svg>
+<img src="assets/10.webp" alt="" width="600" height="800"></div><div id="channel-view" hidden></div></div>
+<div class="steps"><h3>철판을 접어 만든 <br>ㄷ자형 채널</h3>
+<p>판재 양쪽을 직각으로 접습니다. 견적을 문의할 때는 바닥 폭과 양쪽 높이, 전체 길이를 알려 주세요.</p>
+<div role="group" aria-label="제작 단계"><button>전개도 예시</button><button>절곡 모형</button><button>제작 사진</button></div>
+<div class="work-links"><button id="compare-channel" aria-pressed="false">가공 전후 비교</button><button class="text quote">절곡 견적 문의 ↗</button></div></div></div><div class="gallery"></div></section>
+<section class="cap"><div class="wrap block"><h2>가공별 견적 안내</h2><p>가공 가능한 길이와 두께는 재질과 형상에 따라 달라집니다. 아래 항목을 확인해 주시면 작업 가능 여부를 검토할 수 있습니다.</p>
+{% for slug, item in pages.items() %}
+<a href="/{{ slug }}"><strong>{{ item[0] }}</strong><span>{{ item[2] }}</span><span aria-hidden="true">↗</span></a>
+{% endfor %}</div></section>
+<section class="wrap block" id="factory"><h2>공장과 설비</h2><div class="gallery"></div></section>
+<section class="light" id="about"><div class="wrap split"><div><h2>경기 광주, 명진금속</h2>
+<div class="stats"><div>금속 가공 경력<strong><b>45</b>년</strong></div><div>공장 규모<strong><b>530</b>평</strong></div></div>
+<p>건축 현장에 쓰이는 금속 채널부터 모서리 마감재까지, 설치할 곳에 맞춰 판재를 자르고 접습니다.</p>
+<p>도면이 없으시면 현장 사진과 대략적인 치수를 보내 주세요. 어떤 방향으로 접을지부터 함께 확인해 드립니다.</p>
+<button class="text quote">사진으로 제작 상담하기 ↗</button></div><img loading="lazy" src="assets/04.webp" alt="경기 광주 명진금속 공장 외관"></div></section>
+<section class="wrap block order"><h2>제작 진행 절차</h2>
+<ol><li>도면·사진 접수</li><li>가공 검토와 견적</li><li>일정 협의 및 제작</li><li>검수와 출고</li></ol>
+<div class="questions"><h2>자주 묻는 질문</h2><div>
+<details><summary>도면이 없어도 문의할 수 있나요?</summary><p>현장 사진이나 손으로 그린 스케치에 가로·세로·두께를 mm 단위로 적어 주세요. 접는 방향이나 겉면을 표시해 주시면 도움이 됩니다.</p></details>
+<details><summary>한 개만 제작할 수 있나요?</summary><p>소량 주문은 재질과 공정별로 가능 여부와 비용이 달라집니다. 수량과 함께 용도를 알려 주세요.</p></details>
+<details><summary>언제 받을 수 있나요? 배송도 가능한가요?</summary><p>제작 일정은 도면과 자재를 확인한 후 협의합니다. 배송을 원하시면 수령 지역과 희망일을 함께 적어 주세요. 방문 수령은 출발 전에 전화로 확인해 주세요.</p></details>
+<details><summary>어떤 파일을 준비해야 하나요?</summary><p>DWG, DXF, PDF, JPG, PNG 파일을 합계 20MB까지 3개 첨부할 수 있습니다. 도면에 개인 정보나 불필요한 기밀 정보가 포함되지 않았는지 확인해 주세요.</p></details>
+<button class="btn quote">온라인 견적 요청 ↗</button></div></div></section>
+<section id="location" class="light"><div class="wrap split"><img loading="lazy" src="assets/08.webp" alt="명진금속 정문 간판"><div><h2>오시는 길</h2><h3>경기 광주시 담안길 54-4 (장지동)</h3><p>광남고등학교 인근 · 무료 주차 가능<br>월–토 08:30–18:00 · 일요일 휴무<br>공휴일 영업 여부는 네이버 지도에서 확인해 주세요.</p><p><a href="tel:0317965351">031-796-5351</a>　<a href="mailto:cs8436@naver.com">cs8436@naver.com</a></p><div class="actions"><a class="btn dark" href="https://naver.me/Ig4vuMSc" target="_blank" rel="noopener">네이버 지도 ↗</a><button class="btn quote">견적 문의 ↗</button></div></div></div></section>
+</main>
+<footer><div class="wrap"><a class="logo" href="#top"><svg><use href="#mark"/></svg>명진금속</a><p>(주)명진금속　 대표 김춘식　 사업자등록번호 352-86-03047<br>경기 광주시 담안길 54-4　 전화 031-796-5351　 팩스 031-796-5344</p></div></footer>
+<dialog id="detail" aria-labelledby="title"><button class="close" aria-label="닫기">×</button><h2 id="title"></h2><div id="content"></div><button class="btn quote">도면 견적 요청 ↗</button></dialog>
+<dialog id="contact" aria-labelledby="contactTitle"><button class="close" aria-label="닫기">×</button>
+<h2 id="contactTitle">온라인 견적 요청</h2>
+{% if demo %}<p class="notice">테스트 전용 · 업체에 전달되지 않습니다. 가상 연락처와 예시 파일만 사용하세요.</p>{% endif %}
+<form id="requestForm">
+<fieldset><legend>가공 분야 <small>복수 선택 가능</small></legend><div id="choices"></div></fieldset>
+<label>연락처 (필수)<input required type="tel" name="phone" maxlength="18" autocomplete="tel" placeholder="010-0000-0000"></label>
+<div class="fields"><label>재질<input name="material" maxlength="60" placeholder="예) 스테인리스"></label><label>수량<input name="qty" type="number" min="1" max="1000000" placeholder="개"></label></div>
+<label>제작 내용 (필수)<textarea id="spec" required maxlength="500" name="spec" rows="3" placeholder="용도, 가로 × 세로, 두께(mm), 희망 납기와 수령 지역"></textarea></label>
+<label class="file">도면·사진 첨부<span id="filelabel">＋ 파일 선택</span><input name="files" type="file" multiple accept=".dwg,.dxf,.pdf,.jpeg,.jpg,.png"><small>DWG · DXF · PDF · JPG · PNG / 최대 3개, 합계 20MB</small></label>
+<label class="agree"><input type="checkbox" name="agree" required> 개인정보 수집·이용 동의 (필수)</label>
+<small>명진금속은 견적 상담을 위해 연락처, 문의 내용과 첨부 파일을 수집하여 접수 후 {{ days }}일간 보관 후 삭제합니다. 거부 시 온라인 접수가 어렵습니다.</small>
+<p role="alert" id="error"></p>
+<button class="btn" id="submitQuote">견적 요청 접수하기 ↗</button>
+</form>
+<div id="receipt" hidden role="status"></div>
+<div class="alternatives"><a href="tel:0317965351">전화 상담 031-796-5351</a><details><summary>메일·문자로 직접 보내기</summary>
+<p>파일은 보내실 앱에서 직접 첨부해 주세요.</p>
+<a id="email">cs8436@naver.com ↗</a>　<a id="sms">010-5650-8436 ↗</a>
+<button type="button" id="copy" aria-live="polite">문의 내용 복사</button></details></div></dialog>
+<script src="main.js"></script>
+<script src="letters.js"></script>
+<script src="motion.js"></script>
+<script src="quote.js"></script>
+</body></html>

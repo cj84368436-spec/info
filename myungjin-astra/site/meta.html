@@ -1,0 +1,10 @@
+<title>{{ title }}</title>
+<link rel="canonical" href="{{ url }}/{{ slug }}">
+<meta property="og:title" content="{{ title }}">
+<meta property="og:type" content="website">
+<meta property="og:url" content="{{ url }}/{{ slug }}">
+<meta property="og:description" content="{{ item[1] if item else '경기 광주 명진금속에서 건축·인테리어 판재 가공을 상담하세요. 도면과 사진으로 견적을 요청할 수 있습니다.' }}">
+<meta property="og:image" content="{{ url }}/assets/share.jpg">
+<script type="application/ld+json">
+{"@context":"https://schema.org","@type":"LocalBusiness","name":"명진금속","telephone":"+82-31-796-5351","email":"cs8436@naver.com","url":{{ url|tojson }},"image":{{ (url+'/assets/04.webp')|tojson }},"openingHours":"Mo-Sa 08:30-18:00","address":{"@type":"PostalAddress","addressCountry":"KR","addressRegion":"경기도","addressLocality":"광주시","streetAddress":"담안길 54-4"},"hasMap":"https://naver.me/Ig4vuMSc"}
+</script>
