@@ -21,6 +21,11 @@
 <link rel="preload" href="assets/primary.woff2" as="font" type="font/woff2" crossorigin>
 <link rel="preload" href="assets/hero-plant.webp" as="image" fetchpriority="high">
 <link rel="stylesheet" href="style.css">
+<link rel="stylesheet" href="gallery.css">
+<script defer src="https://cdn.jsdelivr.net/npm/gsap@3.13.0/dist/gsap.min.js"></script>
+<script defer src="https://cdn.jsdelivr.net/npm/gsap@3.13.0/dist/ScrollTrigger.min.js"></script>
+<script defer src="https://unpkg.com/lenis@1.3.8/dist/lenis.min.js"></script>
+<script defer src="gallery.js"></script>
 <body id="top">
 <svg width="0" height="0" style="position:absolute" aria-hidden="true"><defs>
 <symbol id="arrow" viewBox="0 0 24 24"><path d="M2 12H21M13 4l8 8-8 8"/></symbol>
@@ -30,27 +35,75 @@
 <a class="skip" href="#services">가공 분야로 건너뛰기</a>
 <header><div class="wrap bar">
 <a href="#top" class="logo"><svg aria-hidden="true" viewBox="0 0 56 34"><use href="#mark"/><path class="logoLine" pathLength="1" d="M0 32 9 2h10l9 16L41 2h10l4 30H44l-2-17-14 18h-3L15 15l-5 17h-10Z"/></svg>명진금속</a>
-<nav id="navigation"><a href="#services">가공 분야</a><a href="#works">제작 사례</a><a href="#factory">보유 설비</a><a href="#materials">취급 재질</a><a href="#about">회사 소개</a><a href="#location">오시는 길</a></nav>
+<nav id="navigation" data-lenis-prevent><a href="#services">가공 분야</a><a href="#process">제작 공정</a><a href="#works">제작 사례</a><a href="#factory">보유 설비</a><a href="#materials">취급 재질</a><a href="#about">회사 소개</a><a href="#location">오시는 길</a></nav>
 <a class="quickcall" href="tel:0317965351" aria-label="명진금속 전화 상담 031-796-5351"><svg aria-hidden="true"><use href="#phone"/></svg></a>
 <button class="btn quote">견적 문의 <svg class="up"><use href="#arrow"/></svg></button>
 <button id="menu" aria-label="메뉴 열기" aria-expanded="false" aria-controls="navigation"><svg class="icon-open" aria-hidden="true"><path d="M1 6H23M1 13H23M1 20H23"/></svg><svg class="icon-close" aria-hidden="true"><path d="M4 4 20 20M20 4 4 20"/></svg></button>
 </div></header>
 <main>
-<section class="hero">
-<div class="scene"></div>
-<div class="wrap inner">
-<div class="copy">
-<div class="label">MYUNGJIN METAL</div>
-<div aria-live="polite"><h1>45년의 금속 가공,<br><strong class='engrave'>명진금속<span>.</span></strong></h1>
-<p id="intro">경기 광주 공장 직영　<span>절단 · 절곡 · 레이저 · V컷팅</span></p></div>
-<div class="actions"><button class="btn quote">도면 견적 요청 <svg><use href="#arrow"/></svg></button>
-<a class="btn outline" href="#works">제작 사례 보기 <svg style="transform:rotate(90deg)"><use href="#arrow"/></svg></a></div>
-</div>
-<div class="controls"><button aria-label="이전 슬라이드" id="prev"><svg><use href="#arrow"/></svg></button><button aria-label="다음 슬라이드" id="next"><svg><use href="#arrow"/></svg></button><b id="counter">01</b><i></i>03
-<a href="#services">가공 분야 보기 <svg><use href="#arrow"/></svg></a></div>
-</div></section>
+<section class="hero" aria-label="명진금속 가공 현장">
+  <div class="scene" aria-hidden="true">
+    <img class="mask-img" src="assets/hero-plant.webp" alt="" fetchpriority="high">
+    <img class="mask-img" src="assets/laser-wide.jpg" alt="">
+    <img class="mask-img" src="assets/hero-tooling.webp" alt="">
+    <img src="assets/welding.jpg" alt="">
+  </div>
+  <div class="wrap inner">
+    <div class="copy">
+      <p class="label">MYUNGJIN METAL</p>
+      <h1>금속 가공 45년<span>.</span></h1>
+      <p id="intro">경기 광주 직영 공장 <span>절단 · 절곡 · 레이저 · V컷팅</span></p>
+      <div class="actions">
+        <button class="btn quote">도면 견적 요청 <svg aria-hidden="true"><use href="#arrow"/></svg></button>
+        <a href="#works">제작 사례 보기 <svg aria-hidden="true"><use href="#arrow"/></svg></a>
+      </div>
+    </div>
+    <div class="film-nav">
+      <a href="#services" class="skip-film"><svg aria-hidden="true"><use href="#arrow"/></svg>가공 분야 바로가기</a>
+      <div class="frames" role="group" aria-label="사진 선택">
+        <button type="button" aria-label="01 공장 전경" aria-pressed="true">01</button>
+        <button type="button" aria-label="02 레이저 가공 예시" aria-pressed="false">02</button>
+        <button type="button" aria-label="03 절곡 설비" aria-pressed="false">03</button>
+        <button type="button" aria-label="04 용접 예시" aria-pressed="false">04</button>
+        <span>공장 전경</span>
+      </div>
+    </div>
+  </div>
+</section>
 <section id="services" class="wrap" aria-label="가공 분야"></section>
-<section class="wrap block" id="works"><h2>제작 사례</h2>
+<section id="process" class="production" aria-labelledby="process-title">
+  <div class="wrap flow">
+    <div class="flow-index">
+      <div class="eyebrow">PROCESS</div>
+      <h2 id="process-title">제작 공정</h2>
+      <ol>
+        <li><a href="#laser"><small>01</small>레이저</a></li>
+        <li><a href="#bend"><small>02</small>절곡</a></li>
+        <li><a href="#weld"><small>03</small>용접</a></li>
+        <li><a href="#finish"><small>04</small>완성</a></li>
+      </ol>
+    </div>
+    <div class="flow-photos">
+      <figure id="laser">
+        <div class="print"><img src="assets/laser-detail.jpg" width="1000" height="1306" alt="레이저 헤드가 금속판의 윤곽선을 절단하는 공정 예시"></div>
+        <figcaption><h3>레이저</h3><p>도면의 외곽선과 구멍 위치를 따라 판재를 자릅니다.</p><small>01 / 공정 예시</small></figcaption>
+      </figure>
+      <figure id="bend">
+        <div class="print"><img loading="lazy" src="assets/shop-bend.webp" width="675" height="900" alt="명진금속의 절곡기에 긴 판재를 맞추는 작업자"></div>
+        <figcaption><h3>절곡</h3><p>판재를 금형에 맞추고 한 면씩 접어 원하는 단면을 만듭니다.</p><small>02 / 명진금속</small></figcaption>
+      </figure>
+      <figure id="weld">
+        <div class="print"><img loading="lazy" src="assets/welding.jpg" width="2000" height="876" alt="보호면을 쓴 작업자의 용접 공정 예시"></div>
+        <figcaption><h3>용접</h3><p>여러 부재를 잇는 경우, 접합 위치와 겉면의 마감을 먼저 정합니다.</p><small>03 / 공정 예시</small></figcaption>
+      </figure>
+      <figure id="finish">
+        <div class="print"><img loading="lazy" src="assets/case-profile.webp" width="570" height="760" alt="출고를 위해 묶은 명진금속의 절곡 프로파일"></div>
+        <figcaption><h3>완성</h3><p>제작한 부재의 치수와 수량을 확인하고 출고 단위에 맞춰 묶습니다.</p><small>04 / 명진금속</small></figcaption>
+      </figure>
+    </div>
+  </div>
+</section>
+<section class="wrap block" id="works"><div class="eyebrow">SELECTED WORKS</div><h2>제작 사례</h2>
 <div class="process">
 <div class="showcase"><div class="model" role="img" aria-label="절곡 원리를 보여주는 예시 도면과 입체 모형, 명진금속의 실제 절곡물 사진">
 <svg viewBox="0 0 560 340" aria-hidden="true">
@@ -78,9 +131,9 @@
 
 <a href="custom-metal/"><strong>금속 주문 제작</strong><span>사용 목적, 스케치, 수량과 희망일</span><span aria-hidden="true">↗</span></a>
 </div></section>
-<section class="wrap block" id="factory"><h2>공장과 설비</h2><div class="gallery"></div></section>
+<section class="wrap block" id="factory"><div class="eyebrow">WORKSHOP</div><h2>공장과 설비</h2><div class="gallery"></div></section>
 <section id="materials" aria-labelledby="materialsTitle"><div class="wrap block">
-<h2 id="materialsTitle">취급 재질</h2>
+<div class="eyebrow">MATERIALS</div><h2 id="materialsTitle">취급 재질</h2>
 <p class="lead">같은 도면이라도 재질과 두께에 따라 가공 방법과 견적이 달라집니다. 도면과 함께 재질·두께를 알려 주시면 작업 가능 여부를 먼저 확인해 드립니다.</p>
 <div class="materials">
 <article><b>SUS304</b><h3>스테인리스</h3><p>녹과 부식에 강해 주방 설비와 위생 시설, 외부 마감에 씁니다. 헤어라인·미러 같은 표면 마감에 따라 관리 방법이 다릅니다.</p></article>
@@ -89,7 +142,7 @@
 <article><b>SS400</b><h3>일반구조용압연강재</h3><p>구조물과 프레임, 받침대에 쓰는 탄소강입니다. 도장 전 녹 제거와 마감 처리가 필요합니다.</p></article>
 <article><b>BRASS</b><h3>황동</h3><p>구리와 아연의 합금으로 색과 광택이 특징입니다. 장식과 마감재로 쓰이며 시간이 지나면 표면 색이 자연스럽게 변합니다.</p></article>
 </div></div></section>
-<section class="light" id="about"><div class="wrap split"><div><h2>경기 광주, 명진금속</h2>
+<section class="light" id="about"><div class="wrap split"><div><div class="eyebrow">ABOUT</div><h2>경기 광주, 명진금속</h2>
 <div class="stats"><div>금속 가공 경력<strong><b>45</b>년</strong></div><div>공장 규모<strong><b>530</b>평</strong></div></div>
 <p>건축 현장에 쓰이는 금속 채널부터 모서리 마감재까지, 설치할 곳에 맞춰 판재를 자르고 접습니다.</p>
 <p>도면이 없으시면 현장 사진과 대략적인 치수를 보내 주세요. 어떤 방향으로 접을지부터 함께 확인해 드립니다.</p>
@@ -103,7 +156,7 @@
 <details><summary>도면 파일은 어떻게 보내나요?</summary><p>문자나 메일로 문의하실 때 DWG, DXF, PDF, JPG, PNG 파일을 첨부해 주세요. 도면에 개인 정보나 불필요한 기밀 정보가 포함되지 않았는지 확인해 주세요.</p></details>
 <button class="btn quote">온라인 견적 요청 ↗</button></div></div></section>
 <section id="location" class="light"><div class="wrap block">
-<h2>오시는 길</h2>
+<div class="eyebrow">VISIT</div><h2>오시는 길</h2>
 <div class="location">
 <figure class="map"><iframe title="명진금속 위치 지도 (경기 광주시 담안길 54-4)" src="https://maps.google.com/maps?q=37.385832,127.239531&amp;z=16&amp;hl=ko&amp;output=embed" loading="lazy" referrerpolicy="no-referrer-when-downgrade" allowfullscreen></iframe></figure>
 <div class="where"><h3>경기 광주시 담안길 54-4 (장지동)</h3>
@@ -114,9 +167,11 @@
 <figure class="gate"><img loading="lazy" src="assets/entrance.webp" alt="명진금속 정문 입구"><figcaption>정문 입구 · 담안길 54-4</figcaption></figure>
 </div></div></div></section>
 </main>
-<footer><div class="wrap"><a class="logo" href="#top"><svg><use href="#mark"/></svg>명진금속</a><p>(주)명진금속　 대표 김춘식　 사업자등록번호 352-86-03047<br>경기 광주시 담안길 54-4　 전화 031-796-5351　 팩스 031-796-5344</p></div></footer>
-<dialog id="detail" aria-labelledby="title"><button class="close" aria-label="닫기">×</button><h2 id="title"></h2><div id="content"></div><button class="btn quote">도면 견적 요청 ↗</button></dialog>
-<dialog id="contact" aria-labelledby="contactTitle"><button class="close" aria-label="닫기">×</button>
+<footer><div class="wrap"><a class="logo" href="#top"><svg><use href="#mark"/></svg>명진금속</a><p>(주)명진금속　 대표 김춘식　 사업자등록번호 352-86-03047<br>경기 광주시 담안길 54-4　 전화 031-796-5351　 팩스 031-796-5344</p>
+<p class="credits">레이저 공정 사진 (화면 비율에 맞춰 표시) · <a href="https://commons.wikimedia.org/wiki/File:Bystronic_Laserschneiden.jpg">Bystronic</a> (<a href="https://creativecommons.org/licenses/by-sa/2.5/">CC BY-SA 2.5</a>) · <a href="https://commons.wikimedia.org/wiki/File:Laser_cutting_machine.jpg">Zgyricky</a> (<a href="https://creativecommons.org/licenses/by-sa/4.0/">CC BY-SA 4.0</a>) · 용접 사진 <a href="http://xn--jj0bv0vlofk6i.nasoft.kr/image/main/main02.jpg">명진금속 기존 홈페이지</a></p>
+</div></footer>
+<dialog data-lenis-prevent id="detail" aria-labelledby="title"><button class="close" aria-label="닫기">×</button><h2 id="title"></h2><div id="content"></div><button class="btn quote">도면 견적 요청 ↗</button></dialog>
+<dialog data-lenis-prevent id="contact" aria-labelledby="contactTitle"><button class="close" aria-label="닫기">×</button>
 <h2 id="contactTitle">온라인 견적 요청</h2>
 <p class="lead">내용을 적고 문자나 메일로 보내 주세요. 도면과 사진은 보내실 앱에서 파일로 첨부하시면 됩니다.</p>
 <form id="requestForm">
@@ -135,7 +190,6 @@
 <p class="callback">급한 건은 전화가 빠릅니다 · <a href="tel:0317965351">031-796-5351</a></p>
 </dialog>
 <script src="main.js"></script>
-<script src="letters.js"></script>
 <script src="motion.js"></script>
 <script src="quote.js"></script>
 </body></html>

@@ -19,34 +19,12 @@ document.addEventListener('keydown',event=>{
     $('#menu').focus()
   }
 })
-function scrollHeader(){header.classList.toggle('solid',scrollY>30)}
+function scrollHeader(){
+  header.classList.toggle('solid',document.querySelector('.hero').getBoundingClientRect().bottom<=header.offsetHeight+8)
+}
 window.addEventListener('scroll',scrollHeader)
 scrollHeader()
 
-const slides=[
-  ['hero-plant','45년의 금속 가공,','명진금속','경기 광주 공장 직영　<span>절단 · 절곡 · 레이저 · V컷팅</span>'],
-  ['gate','경기 광주에서','직접 가공합니다','담안길 54-4, <span>530평 공장</span>에서 재단부터 절곡까지'],
-  ['hero-tooling','치수에 맞춘','금속 주문 제작','건축부터 인테리어까지, <span>도면 한 장</span>으로 상담합니다.']
-]
-let index=0
-function move(step){
-  index=(index+step+slides.length)%slides.length
-  const [image,line1,line2,summary]=slides[index]
-  $('.hero').classList.toggle('alt',index!==0)
-  $('.scene').style.backgroundImage='url('+new URL('assets/'+image+'.webp',document.baseURI)+')'
-  $('h1').innerHTML=line1+'<br>'+line2+'<span>.</span>'
-  $('#intro').innerHTML=summary
-  $('#counter').textContent='0'+(index+1)
-  $('.controls i').style.setProperty('--progress',(index+1)/slides.length*100+'%')
-}
-$('#prev').onclick=()=>move(-1)
-$('#next').onclick=()=>move(1)
-let start
-$('.hero').addEventListener('touchstart',e=>start=e.touches[0],{passive:true})
-$('.hero').addEventListener('touchend',e=>{
-  const dx=e.changedTouches[0].clientX-start.clientX
-  if(Math.abs(dx)>55 && Math.abs(dx)>Math.abs(e.changedTouches[0].clientY-start.clientY))move(dx<0?1:-1)
-})
 const services=[
   ['절단','Cutting','금속 판재를 필요한 가로·세로 치수에 맞춰 직선으로 자릅니다. 재질과 두께, 완성 치수, 수량을 알려 주세요.',
   'M5 33 31 20 58 33 32 46Z M5 33v8l27 13 26-13v-8M32 46v8 M16 28V9l28 13v6','M16 28l28 13M31 9v9m-5-5 5 5 5-5'],
@@ -80,7 +58,7 @@ function gallery(section,photos){
   for(const [file,title,caption,service=0] of photos){
     const button=document.createElement('button')
     const photo='<img loading="lazy" src="'+new URL('assets/'+file+'.webp',document.baseURI)+'" alt="'+title+'">'
-    button.innerHTML=photo.replace(title,'')+title+'<span aria-hidden="true">＋</span>'
+    button.innerHTML='<div class="print">'+photo.replace(title,'')+'</div>'+title+'<span aria-hidden="true">↗</span>'
     button.onclick=()=>detail(title,photo+'<p>'+caption+'</p>',service)
     $(section+' .gallery').append(button)
   }
